@@ -151,7 +151,7 @@ export function BenchmarkDetailPage() {
                 <AccordionTrigger className="hover:no-underline">
                   <div className="flex min-w-0 flex-1 items-center gap-3 text-left">
                     <span className="font-mono text-xs text-muted-foreground">#{s.seq}</span>
-                    <span className="truncate">{s.prompt}</span>
+                    <span className="truncate">Eval run</span>
                     <span className="ml-auto flex shrink-0 items-center gap-2 pr-2">
                       <OutcomeBadges session={s} />
                       <VerdictBadge success={s.gt_success} />

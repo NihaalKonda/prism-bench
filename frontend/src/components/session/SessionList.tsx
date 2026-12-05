@@ -58,7 +58,7 @@ export function SessionList({ sessions, selectedId, onSelect }: SessionListProps
     title: (
       <span>
         <span className="mr-1.5 font-mono text-xs text-neutral-500">#{s.seq}</span>
-        {s.prompt}
+        Eval run
       </span>
     ),
     description: summary(s),

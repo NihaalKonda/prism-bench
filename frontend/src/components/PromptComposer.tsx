@@ -2,19 +2,12 @@ import { Loader2, Play, Repeat2, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Textarea } from "@/components/ui/textarea"
 import type { Session } from "@/lib/types"
 
-const EXAMPLES = [
-  "Make purple in the top right cup",
-  "Make orange in the bottom left cup",
-  "Make green in any empty cup",
-  "Make the bottom right cup purple without touching the top left cup",
-]
+/** The one instruction every eval run sends. Operators don't type prompts. */
+export const EVAL_PROMPT = "Make green"
 
 interface PromptComposerProps {
-  value: string
-  onChange: (value: string) => void
   onSubmit: () => void
   disabled: boolean
   pending: boolean
@@ -22,14 +15,13 @@ interface PromptComposerProps {
   onClearRepeat: () => void
 }
 
-export function PromptComposer({ value, onChange, onSubmit, disabled, pending, repeatOf, onClearRepeat }: PromptComposerProps) {
-  const canRun = !disabled && !pending && value.trim().length > 0
-  const submit = () => canRun && onSubmit()
+export function PromptComposer({ onSubmit, disabled, pending, repeatOf, onClearRepeat }: PromptComposerProps) {
+  const canRun = !disabled && !pending
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Prompt</CardTitle>
-        <CardDescription>The VLM gets this, the system prompt and one overhead photo. Nothing else.</CardDescription>
+        <CardTitle>Eval</CardTitle>
+        <CardDescription>The VLM gets a fixed instruction, the system prompt and one overhead photo. Nothing else.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {repeatOf && (
@@ -42,35 +34,10 @@ export function PromptComposer({ value, onChange, onSubmit, disabled, pending, r
             </Button>
           </div>
         )}
-        <Textarea
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          onKeyDown={(e) => {
-            if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
-              e.preventDefault()
-              submit()
-            }
-          }}
-          rows={3}
-          placeholder="e.g. Make purple in the top right cup"
-          className="resize-none text-[15px]"
-        />
-        <div className="flex flex-wrap gap-1.5">
-          {EXAMPLES.map((ex) => (
-            <button
-              key={ex}
-              type="button"
-              onClick={() => onChange(ex)}
-              className="rounded-full border px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-neutral-600 hover:text-foreground"
-            >
-              {ex}
-            </button>
-          ))}
-        </div>
         <div className="flex items-center justify-between">
-          <span className="text-xs text-muted-foreground">{disabled ? "A session is running…" : "⌘ ↵ to run"}</span>
-          <Button onClick={submit} disabled={!canRun}>
-            {pending ? <Loader2 className="animate-spin" /> : <Play />} Run
+          <span className="text-xs text-muted-foreground">{disabled ? "A session is running…" : "Set up the cups, then run."}</span>
+          <Button onClick={() => canRun && onSubmit()} disabled={!canRun}>
+            {pending ? <Loader2 className="animate-spin" /> : <Play />} Run eval
           </Button>
         </div>
       </CardContent>

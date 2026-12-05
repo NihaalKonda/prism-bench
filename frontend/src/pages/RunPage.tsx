@@ -7,7 +7,7 @@ import { toast } from "sonner"
 import { CameraFeed } from "@/components/CameraFeed"
 import { GroundTruthPanel } from "@/components/GroundTruthPanel"
 import { ModelPicker } from "@/components/ModelPicker"
-import { PromptComposer } from "@/components/PromptComposer"
+import { EVAL_PROMPT, PromptComposer } from "@/components/PromptComposer"
 import { SessionCard } from "@/components/session/SessionCard"
 import { SessionList } from "@/components/session/SessionList"
 import { SystemPromptDialog } from "@/components/SystemPromptDialog"
@@ -125,7 +125,6 @@ function ActiveBenchmark({ bench }: { bench: BenchmarkDetail }) {
   const viewed = sessions.find((s) => s.id === viewId) ?? (created?.id === viewId ? created : null)
   const [live, setLive] = useSessionStream(viewId, viewed)
 
-  const [prompt, setPrompt] = useState("")
   const [groundTruth, setGroundTruth] = useState<CupState>({})
   const [repeatOf, setRepeatOf] = useState<Session | null>(null)
 
@@ -135,7 +134,7 @@ function ActiveBenchmark({ bench }: { bench: BenchmarkDetail }) {
   const run = useMutation({
     mutationFn: () =>
       api.createSession(bench.id, {
-        prompt: prompt.trim(),
+        prompt: EVAL_PROMPT,
         repeat_of: repeatOf?.id ?? null,
         gt_initial_state: hasAnyCup(groundTruth) ? groundTruth : null,
       }),
@@ -162,11 +161,10 @@ function ActiveBenchmark({ bench }: { bench: BenchmarkDetail }) {
   })
 
   const repeat = (s: Session) => {
-    setPrompt(s.prompt)
     setGroundTruth(s.gt_initial_state ?? {})
     setRepeatOf(s)
     window.scrollTo({ top: 0, behavior: "smooth" })
-    toast("Prompt loaded", { description: "Reset the cups to the same starting state, then press Run." })
+    toast("Repeat ready", { description: "Reset the cups to the same starting state, then press Run eval." })
   }
 
   return (
@@ -228,14 +226,12 @@ function ActiveBenchmark({ bench }: { bench: BenchmarkDetail }) {
             <SessionCard session={live} live onSessionChange={setLive} onRepeat={repeat} />
           ) : (
             <div className="rounded-xl border border-dashed px-6 py-12 text-center text-sm text-muted-foreground">
-              Set up the cups, label them on the right, and run your first prompt.
+              Set up the cups, label them on the right, and press Run eval.
             </div>
           )}
         </div>
         <div className="space-y-6">
           <PromptComposer
-            value={prompt}
-            onChange={setPrompt}
             onSubmit={() => run.mutate()}
             disabled={running}
             pending={run.isPending}

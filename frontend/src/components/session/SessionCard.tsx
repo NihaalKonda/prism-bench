@@ -74,7 +74,7 @@ export function SessionCard({ session: s, onSessionChange, onRepeat, live, bare 
             <span>{formatTime(s.created_at)}</span>
             {s.repeat_of && <span className="rounded border px-1 text-[10px]">repeat</span>}
           </div>
-          <p className="text-base leading-snug">“{s.prompt}”</p>
+          <p className="text-base leading-snug">Eval run #{s.seq}</p>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-2">
           <OutcomeBadges session={s} />
