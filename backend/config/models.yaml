@@ -1,0 +1,70 @@
+# VLMs under test. Every model is called through an OpenAI-compatible Chat Completions
+# endpoint (one client in app/vlm/client.py), so switching routes is a config change.
+#
+# Values may use ${ENV_VAR} or ${ENV_VAR:-default}; they are read from backend/.env.
+# Per-model keys override `defaults`:
+#   max_tokens, max_tokens_param (max_tokens | max_completion_tokens), temperature,
+#   timeout_s, retries, image_detail (high | low | auto | null), extra_headers, extra_body
+
+routes:
+  vercel:
+    base_url: https://ai-gateway.vercel.sh/v1
+    api_key_env: AI_GATEWAY_API_KEY
+  modal_kimi:
+    base_url: ${MODAL_KIMI_BASE_URL}
+    api_key_env: MODAL_KIMI_API_KEY
+    # If you self-host behind Modal proxy auth, add:
+    # extra_headers: { Modal-Key: "${MODAL_KEY}", Modal-Secret: "${MODAL_SECRET}" }
+  modal_glm:
+    base_url: ${MODAL_GLM_BASE_URL}
+    api_key_env: MODAL_GLM_API_KEY
+  fake:
+    provider: fake
+
+defaults:
+  max_tokens: 8192
+  max_tokens_param: max_tokens
+  temperature: null # null = provider default
+  timeout_s: 180
+  retries: 2
+  image_detail: high
+
+models:
+  - key: claude-fable-5.2
+    label: Claude Fable 5.2
+    vendor: Anthropic
+    route: vercel
+    model: anthropic/claude-fable-5.2
+
+  - key: gpt-6.2-astra
+    label: GPT-6.2 Astra
+    vendor: OpenAI
+    route: vercel
+    model: openai/gpt-6.2-astra
+
+  - key: gemini-4-neon
+    label: Gemini 4 Neon
+    vendor: Google
+    route: vercel
+    model: google/gemini-4-neon
+
+  - key: kimi-k3.1-pro
+    label: Kimi K3.1 Pro
+    vendor: Moonshot AI
+    route: modal_kimi
+    model: ${MODAL_KIMI_MODEL:-kimi-k3.1-pro}
+
+  - key: glm-5.4
+    label: GLM-5.4
+    vendor: Zhipu AI
+    route: modal_glm
+    model: ${MODAL_GLM_MODEL:-glm-5.4}
+
+  # Only listed when DEV_MODE=1. Reads the simulator's state instead of the image,
+  # so the whole flow can be exercised without API keys.
+  - key: fake
+    label: Fake VLM (dev)
+    vendor: Prism
+    route: fake
+    model: fake-heuristic
+    dev_only: true
