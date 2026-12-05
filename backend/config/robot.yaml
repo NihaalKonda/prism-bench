@@ -1,0 +1,34 @@
+# Used when ROBOT_MODE=lerobot. Each pour command runs:
+#   <replay_bin> --robot.type=<robot_type> --robot.port=<port> --robot.id=<robot_id>
+#                --dataset.repo_id=<dataset_repo_id> --dataset.episode=<episode>
+#                [--dataset.root=<dataset_root>] [extra_args...]
+# Test one motion outside the UI with:  uv run python -m app.tools.robot_test pour_00_10
+
+lerobot:
+  # lerobot-replay inside your existing LeRobot environment (keeps torch out of this venv).
+  replay_bin: ~/miniconda3/envs/lerobot/bin/lerobot-replay
+  robot_type: so101_follower
+  port: /dev/tty.usbmodemXXXXXXXX # find it with: lerobot-find-port
+  robot_id: prism_follower # the id you calibrated the follower arm with
+  dataset_repo_id: your-hf-user/prism_pours
+  dataset_root: null # optional local dataset directory
+  timeout_s: 120 # per motion
+  extra_args: []
+
+# Dataset episode index for each directed pour, written pour_<from x><from y>_<to x><to y>.
+# Record every pour as its own episode, starting and ending at the same rest pose with the
+# arm out of the camera's view. Leave a motion as null until it is recorded: commands that
+# need it are rejected before the arm moves.
+motions:
+  pour_00_10: null # (0,0) -> (1,0)
+  pour_00_01: null # (0,0) -> (0,1)
+  pour_00_11: null # (0,0) -> (1,1)
+  pour_10_00: null # (1,0) -> (0,0)
+  pour_10_01: null # (1,0) -> (0,1)
+  pour_10_11: null # (1,0) -> (1,1)
+  pour_01_00: null # (0,1) -> (0,0)
+  pour_01_10: null # (0,1) -> (1,0)
+  pour_01_11: null # (0,1) -> (1,1)
+  pour_11_00: null # (1,1) -> (0,0)
+  pour_11_10: null # (1,1) -> (1,0)
+  pour_11_01: null # (1,1) -> (0,1)
