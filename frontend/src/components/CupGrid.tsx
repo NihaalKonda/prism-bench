@@ -14,11 +14,13 @@ interface CupGridProps {
   compareTo?: CupState | null
   compareLabel?: string
   size?: "sm" | "md"
+  /** Overrides the small coordinate label under each cell (e.g. "cup 1" in graded evaluations). */
+  cupLabels?: Partial<Record<CupKey, string>>
   className?: string
 }
 
 /** The 2x2 cup grid as seen from the overhead camera, with the robot at the bottom. */
-export function CupGrid({ value, onChange, compareTo, compareLabel = "ground truth", size = "md", className }: CupGridProps) {
+export function CupGrid({ value, onChange, compareTo, compareLabel = "ground truth", size = "md", cupLabels, className }: CupGridProps) {
   const state = value ?? {}
   return (
     <div className={cn("inline-flex flex-col items-center gap-1.5", className)}>
@@ -31,6 +33,7 @@ export function CupGrid({ value, onChange, compareTo, compareLabel = "ground tru
             other={compareTo?.[key]}
             compareLabel={compareLabel}
             size={size}
+            label={cupLabels?.[key]}
             onChange={onChange ? (text) => onChange(withCup(state, key, text)) : undefined}
           />
         ))}
@@ -57,9 +60,11 @@ function CupCell({
   other,
   compareLabel,
   size,
+  label,
   onChange,
 }: {
   cup: CupKey
+  label?: string
   text: string | undefined
   other: string | undefined
   compareLabel: string
@@ -93,7 +98,7 @@ function CupCell({
       <span className={cn("max-w-full truncate leading-tight", size === "sm" ? "text-[11px]" : "text-xs", text ? "text-foreground" : "text-muted-foreground")}>
         {text ?? (onChange ? "Not set" : "—")}
       </span>
-      <span className="font-mono text-[10px] leading-none text-muted-foreground">{cup}</span>
+      <span className="font-mono text-[10px] leading-none text-muted-foreground">{label ?? cup}</span>
     </div>
   )
 
@@ -125,7 +130,7 @@ function CupCell({
       </PopoverTrigger>
       <PopoverContent className="w-56 p-2" align="center">
         <div className="mb-1.5 px-1 text-xs text-muted-foreground">
-          {CUP_NAMES[cup]} <span className="font-mono">{cup}</span>
+          {CUP_NAMES[cup]} <span className="font-mono">{label ?? cup}</span>
         </div>
         <div className="grid grid-cols-2 gap-1">
           {CUP_OPTIONS.map((o) => (

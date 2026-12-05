@@ -3,6 +3,7 @@ import { Link, Route, Routes } from "react-router"
 import { TopNav } from "@/components/TopNav"
 import { BenchmarkDetailPage } from "@/pages/BenchmarkDetailPage"
 import { HistoryPage } from "@/pages/HistoryPage"
+import { LeaderboardPage } from "@/pages/LeaderboardPage"
 import { RunPage } from "@/pages/RunPage"
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
           <Route path="/" element={<RunPage />} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/history/:id" element={<BenchmarkDetailPage />} />
+          <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route
             path="*"
             element={

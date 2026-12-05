@@ -79,6 +79,27 @@ class FakeVLMClient:
             request_params={"model": "fake-heuristic"},
         )
 
+    async def chat(self, messages: list[dict]) -> VLMResult:
+        """Graded evaluations (multi-turn). See app/evals/fake_agent.py."""
+        from ..evals import engine, fake_agent
+
+        started = time.monotonic()
+        await asyncio.sleep(self.latency_s)
+        if self.world is None:
+            text = '{"state": {}, "feasible": false, "plan": [{"action": "declare_infeasible"}]}'
+        else:
+            text = fake_agent.reply(engine.normalize_cups(self.world.labels()), messages)
+        return VLMResult(
+            text=text,
+            reasoning_trace=None,
+            returned_model="fake-heuristic",
+            usage={"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+            latency_ms=int((time.monotonic() - started) * 1000),
+            attempts=1,
+            finish_reason="stop",
+            request_params={"model": "fake-heuristic"},
+        )
+
     def _plan(self, prompt: str) -> dict:
         if self.world is None:
             return {

@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     fake_vlm_latency_s: float = 1.5
 
     evaluator: str = "placeholder"
+
+    # PrismBench graded evaluations (app/evals). Model turns allowed per instruction in the
+    # action phase (pours + the terminal action + rejected attempts) before it is cut off.
+    eval_max_action_turns: int = 8
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     @field_validator("camera_rotate")

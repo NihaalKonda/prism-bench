@@ -40,17 +40,25 @@ class VLMError(Exception):
 class VLMClient(Protocol):
     async def complete(self, system_prompt: str, user_prompt: str, image_jpeg: bytes) -> VLMResult: ...
 
+    async def chat(self, messages: list[dict[str, Any]]) -> VLMResult:
+        """Multi-turn call (graded evaluations): OpenAI-format messages, sent as given."""
+        ...
 
-def build_messages(system_prompt: str, user_prompt: str, image_jpeg: bytes, image_detail: str | None) -> list[dict[str, Any]]:
+
+def image_part(image_jpeg: bytes, image_detail: str | None) -> dict[str, Any]:
     image_url: dict[str, Any] = {"url": "data:image/jpeg;base64," + base64.b64encode(image_jpeg).decode("ascii")}
     if image_detail:
         image_url["detail"] = image_detail
+    return {"type": "image_url", "image_url": image_url}
+
+
+def build_messages(system_prompt: str, user_prompt: str, image_jpeg: bytes, image_detail: str | None) -> list[dict[str, Any]]:
     return [
         {"role": "system", "content": system_prompt},
         {
             "role": "user",
             "content": [
-                {"type": "image_url", "image_url": image_url},
+                image_part(image_jpeg, image_detail),
                 {"type": "text", "text": user_prompt},
             ],
         },
@@ -94,8 +102,11 @@ class OpenAICompatClient:
         return params
 
     async def complete(self, system_prompt: str, user_prompt: str, image_jpeg: bytes) -> VLMResult:
+        return await self.chat(build_messages(system_prompt, user_prompt, image_jpeg, self.spec.image_detail))
+
+    async def chat(self, messages: list[dict[str, Any]]) -> VLMResult:
+        """Retries happen here, before anything is executed, so a retried call never repeats an action."""
         s = self.spec
-        messages = build_messages(system_prompt, user_prompt, image_jpeg, s.image_detail)
         params = self.request_params()
         recorded = {**params, "base_url": s.base_url, "image_detail": s.image_detail, "extra_body": s.extra_body or None}
 

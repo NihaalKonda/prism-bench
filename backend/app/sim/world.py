@@ -1,7 +1,7 @@
 """A tiny simulated workspace for developing without hardware.
 
-Each cup holds volumes of components: dyes (red/blue/green/yellow) and water. Colors mix like
-paint (green counts as blue + yellow). The world renders a top-down image for the sim camera.
+Each cup holds volumes of components: dyes (red/blue/green/yellow/black) and water. Colors mix like
+paint (green counts as blue + yellow); black dominates any mixture, as in the PrismBench grader. The world renders a top-down image for the sim camera.
 """
 
 import random
@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from ..grid import CUP_KEYS, GRID, Pos, cup_key, parse_cup_key
 
-DYES = ("red", "blue", "green", "yellow")
+DYES = ("red", "blue", "green", "yellow", "black")
 CAPACITY = 3.0  # in units of one starting cup
 START_VOLUME = 1.0
 
@@ -23,6 +23,7 @@ PALETTE: dict[str, tuple[int, int, int]] = {
     "purple": (122, 38, 190),
     "orange": (238, 112, 22),
     "brown": (112, 70, 38),
+    "black": (24, 24, 27),
     "clear water": (205, 228, 240),
 }
 WATER_RGB = PALETTE["clear water"]
@@ -35,6 +36,7 @@ RECIPES: dict[str, dict[str, float]] = {
     "blue": {"blue": 1.0},
     "green": {"green": 1.0},
     "yellow": {"yellow": 1.0},
+    "black": {"black": 1.0},
     "purple": {"red": 0.5, "blue": 0.5},
     "orange": {"red": 0.5, "yellow": 0.5},
     "brown": {"red": 0.34, "blue": 0.33, "yellow": 0.33},
@@ -54,6 +56,8 @@ DEFAULT_STATE = {"(0,0)": "red", "(1,0)": "empty", "(0,1)": "blue", "(1,1)": "cl
 
 
 def _mix_name(dyes: dict[str, float]) -> str:
+    if dyes.get("black", 0.0) > 0:
+        return "black"
     primaries: dict[str, float] = {}
     for dye, vol in dyes.items():
         parts = {"red": {"R": 1.0}, "blue": {"B": 1.0}, "yellow": {"Y": 1.0}, "green": {"B": 0.5, "Y": 0.5}}[dye]
@@ -186,7 +190,7 @@ class SimWorld:
 
 def _components_for(label: str) -> dict[str, float]:
     text = label.strip().lower()
-    if text in ("water", "clear", "clear water"):
+    if text in ("water", "clear", "clear water"):  # "clear" is the PrismBench grader's word
         text = "clear water"
     else:
         text = text.removesuffix(" water")

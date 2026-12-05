@@ -7,8 +7,10 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .db import init_db
+from .evals.engine import check_answer_key
+from .evals.runner import recover_interrupted_runs
 from .pipeline import recover_interrupted_sessions
-from .routes import benchmarks, hardware, models, sessions
+from .routes import benchmarks, evals, hardware, models, sessions
 from .runtime import build_runtime
 from .settings import get_settings
 
@@ -20,8 +22,11 @@ log = logging.getLogger("prism")
 async def lifespan(app: FastAPI):
     settings = get_settings()
     init_db(settings)
+    check_answer_key()
     if n := recover_interrupted_sessions():
         log.warning("Marked %d interrupted session(s) as failed", n)
+    if n := recover_interrupted_runs():
+        log.warning("Marked %d interrupted evaluation run(s) as failed", n)
     rt = build_runtime(settings)
     rt.camera.start()
     app.state.rt = rt
@@ -48,7 +53,7 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    for module in (hardware, models, benchmarks, sessions):
+    for module in (hardware, models, benchmarks, sessions, evals):
         app.include_router(module.router)
     app.mount("/media", StaticFiles(directory=settings.images_dir), name="media")
 

@@ -1,4 +1,4 @@
-.PHONY: setup backend frontend dev sim test build serve
+.PHONY: setup backend frontend dev sim test grader-test reproduce build serve
 
 # Install backend (uv) and frontend (npm) dependencies.
 setup:
@@ -22,8 +22,18 @@ dev:
 sim:
 	@DEV_MODE=1 CAMERA_MODE=sim ROBOT_MODE=sim $(MAKE) dev
 
+# Backend tests, the supplied grader unit tests (backend/grading) and the eval integration tests.
 test:
 	cd backend && uv run pytest -q
+
+# Only the supplied grader's own unit tests, exactly as shipped (stdlib only).
+grader-test:
+	cd backend/grading && python3 -m unittest -v
+
+# Regrade every saved evaluation trace and rebuild the leaderboard offline (no API calls, no robot).
+# Reads the local database, or a downloaded export: make reproduce TRACES=/abs/path/prismbench-traces.json
+reproduce:
+	cd backend && uv run python -m app.tools.reproduce $(TRACES) $(if $(MODE),--mode $(MODE))
 
 build:
 	cd frontend && npm run build

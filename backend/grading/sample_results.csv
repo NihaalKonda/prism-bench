@@ -1,0 +1,2 @@
+model,basic,spatial,memory,adaptive,overall,state_understanding,reasoning_planning,action_execution,goal_completion
+example-perfect-not-a-real-model,25.0,25.0,25.0,25.0,100.0,20.0,20.0,40.0,20.0

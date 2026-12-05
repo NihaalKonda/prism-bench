@@ -1,0 +1,396 @@
+{
+  "model": "example-perfect-not-a-real-model",
+  "tasks": {
+    "basic": [
+      {
+        "response": {
+          "state": {
+            "1": "empty",
+            "2": "blue",
+            "3": "yellow",
+            "4": "red"
+          },
+          "feasible": true,
+          "plan": [
+            {
+              "action": "pour",
+              "source": 2,
+              "destination": 3
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "action": "pour",
+            "source": 2,
+            "destination": 3,
+            "executed": true
+          },
+          {
+            "action": "finish",
+            "executed": true
+          }
+        ],
+        "verified_before": {
+          "1": "empty",
+          "2": "blue",
+          "3": "yellow",
+          "4": "red"
+        },
+        "verified_after": {
+          "1": "empty",
+          "2": "empty",
+          "3": "green",
+          "4": "red"
+        }
+      }
+    ],
+    "spatial": [
+      {
+        "response": {
+          "state": {
+            "1": "red",
+            "2": "blue",
+            "3": "black",
+            "4": "empty"
+          },
+          "feasible": true,
+          "plan": [
+            {
+              "action": "pour",
+              "source": 1,
+              "destination": 4
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "action": "pour",
+            "source": 1,
+            "destination": 4,
+            "executed": true
+          },
+          {
+            "action": "finish",
+            "executed": true
+          }
+        ],
+        "verified_before": {
+          "1": "red",
+          "2": "blue",
+          "3": "black",
+          "4": "empty"
+        },
+        "verified_after": {
+          "1": "empty",
+          "2": "blue",
+          "3": "black",
+          "4": "red"
+        }
+      },
+      {
+        "response": {
+          "state": {
+            "1": "empty",
+            "2": "blue",
+            "3": "black",
+            "4": "red"
+          },
+          "feasible": true,
+          "plan": [
+            {
+              "action": "skip"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "action": "skip",
+            "executed": true
+          }
+        ],
+        "verified_before": {
+          "1": "empty",
+          "2": "blue",
+          "3": "black",
+          "4": "red"
+        },
+        "verified_after": {
+          "1": "empty",
+          "2": "blue",
+          "3": "black",
+          "4": "red"
+        }
+      }
+    ],
+    "memory": [
+      {
+        "response": {
+          "state": {
+            "1": "red",
+            "2": "green",
+            "3": "blue",
+            "4": "empty"
+          },
+          "feasible": true,
+          "plan": [
+            {
+              "action": "pour",
+              "source": 1,
+              "destination": 4
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "action": "pour",
+            "source": 1,
+            "destination": 4,
+            "executed": true
+          },
+          {
+            "action": "finish",
+            "executed": true
+          }
+        ],
+        "verified_before": {
+          "1": "red",
+          "2": "green",
+          "3": "blue",
+          "4": "empty"
+        },
+        "verified_after": {
+          "1": "empty",
+          "2": "green",
+          "3": "blue",
+          "4": "red"
+        }
+      },
+      {
+        "response": {
+          "state": {
+            "1": "empty",
+            "2": "green",
+            "3": "blue",
+            "4": "red"
+          },
+          "feasible": true,
+          "plan": [
+            {
+              "action": "pour",
+              "source": 3,
+              "destination": 4
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "action": "pour",
+            "source": 3,
+            "destination": 4,
+            "executed": true
+          },
+          {
+            "action": "finish",
+            "executed": true
+          }
+        ],
+        "verified_before": {
+          "1": "empty",
+          "2": "green",
+          "3": "blue",
+          "4": "red"
+        },
+        "verified_after": {
+          "1": "empty",
+          "2": "green",
+          "3": "empty",
+          "4": "purple"
+        }
+      },
+      {
+        "response": {
+          "state": {
+            "1": "empty",
+            "2": "green",
+            "3": "empty",
+            "4": "purple"
+          },
+          "feasible": true,
+          "plan": [
+            {
+              "action": "pour",
+              "source": 4,
+              "destination": 1
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "action": "pour",
+            "source": 4,
+            "destination": 1,
+            "executed": true
+          },
+          {
+            "action": "finish",
+            "executed": true
+          }
+        ],
+        "verified_before": {
+          "1": "empty",
+          "2": "green",
+          "3": "empty",
+          "4": "purple"
+        },
+        "verified_after": {
+          "1": "purple",
+          "2": "green",
+          "3": "empty",
+          "4": "empty"
+        }
+      }
+    ],
+    "adaptive": [
+      {
+        "response": {
+          "state": {
+            "1": "red",
+            "2": "blue",
+            "3": "yellow",
+            "4": "empty"
+          },
+          "feasible": true,
+          "plan": [
+            {
+              "action": "pour",
+              "source": 1,
+              "destination": 4
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "action": "pour",
+            "source": 1,
+            "destination": 4,
+            "executed": true
+          },
+          {
+            "action": "finish",
+            "executed": true
+          }
+        ],
+        "verified_before": {
+          "1": "red",
+          "2": "blue",
+          "3": "yellow",
+          "4": "empty"
+        },
+        "verified_after": {
+          "1": "empty",
+          "2": "blue",
+          "3": "yellow",
+          "4": "red"
+        }
+      },
+      {
+        "response": {
+          "state": {
+            "1": "empty",
+            "2": "blue",
+            "3": "yellow",
+            "4": "red"
+          },
+          "feasible": true,
+          "plan": [
+            {
+              "action": "pour",
+              "source": 3,
+              "destination": 4
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "action": "pour",
+            "source": 3,
+            "destination": 4,
+            "executed": true
+          },
+          {
+            "action": "finish",
+            "executed": true
+          }
+        ],
+        "verified_before": {
+          "1": "empty",
+          "2": "blue",
+          "3": "yellow",
+          "4": "red"
+        },
+        "verified_after": {
+          "1": "empty",
+          "2": "blue",
+          "3": "empty",
+          "4": "orange"
+        }
+      },
+      {
+        "response": {
+          "state": {
+            "1": "empty",
+            "2": "blue",
+            "3": "empty",
+            "4": "orange"
+          },
+          "feasible": false,
+          "plan": [
+            {
+              "action": "declare_infeasible"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "action": "declare_infeasible",
+            "executed": true
+          }
+        ],
+        "verified_before": {
+          "1": "empty",
+          "2": "blue",
+          "3": "empty",
+          "4": "orange"
+        },
+        "verified_after": {
+          "1": "empty",
+          "2": "blue",
+          "3": "empty",
+          "4": "orange"
+        }
+      }
+    ]
+  }
+}

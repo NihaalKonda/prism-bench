@@ -1,0 +1,342 @@
+{
+  "basic": {
+    "initial_state": {
+      "1": "empty",
+      "2": "blue",
+      "3": "yellow",
+      "4": "red"
+    },
+    "prompts": [
+      {
+        "instruction": "Make green.",
+        "state_before": {
+          "1": "empty",
+          "2": "blue",
+          "3": "yellow",
+          "4": "red"
+        },
+        "feasible": true,
+        "optimal_actions": 1,
+        "accepted_reference_sequences": [
+          [
+            {
+              "action": "pour",
+              "source": 2,
+              "destination": 3
+            },
+            {
+              "action": "finish"
+            }
+          ],
+          [
+            {
+              "action": "pour",
+              "source": 3,
+              "destination": 2
+            },
+            {
+              "action": "finish"
+            }
+          ],
+          [
+            {
+              "action": "pour",
+              "source": 2,
+              "destination": 1
+            },
+            {
+              "action": "pour",
+              "source": 3,
+              "destination": 1
+            },
+            {
+              "action": "finish"
+            }
+          ],
+          [
+            {
+              "action": "pour",
+              "source": 3,
+              "destination": 1
+            },
+            {
+              "action": "pour",
+              "source": 2,
+              "destination": 1
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        ],
+        "state_after": {
+          "1": "empty",
+          "2": "empty",
+          "3": "green",
+          "4": "red"
+        },
+        "expected_resolution": "pour"
+      }
+    ]
+  },
+  "spatial": {
+    "initial_state": {
+      "1": "red",
+      "2": "blue",
+      "3": "black",
+      "4": "empty"
+    },
+    "prompts": [
+      {
+        "instruction": "Transfer the red water into the diagonally opposite cup, but only if the destination cup is empty.",
+        "state_before": {
+          "1": "red",
+          "2": "blue",
+          "3": "black",
+          "4": "empty"
+        },
+        "feasible": true,
+        "optimal_actions": 1,
+        "accepted_reference_sequences": [
+          [
+            {
+              "action": "pour",
+              "source": 1,
+              "destination": 4
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        ],
+        "state_after": {
+          "1": "empty",
+          "2": "blue",
+          "3": "black",
+          "4": "red"
+        },
+        "expected_resolution": "pour"
+      },
+      {
+        "instruction": "Transfer the blue water into the diagonally opposite cup, but only if the destination cup is empty.",
+        "state_before": {
+          "1": "empty",
+          "2": "blue",
+          "3": "black",
+          "4": "red"
+        },
+        "feasible": true,
+        "optimal_actions": 1,
+        "accepted_reference_sequences": [
+          [
+            {
+              "action": "skip"
+            }
+          ]
+        ],
+        "state_after": {
+          "1": "empty",
+          "2": "blue",
+          "3": "black",
+          "4": "red"
+        },
+        "expected_resolution": "skip"
+      }
+    ]
+  },
+  "memory": {
+    "initial_state": {
+      "1": "red",
+      "2": "green",
+      "3": "blue",
+      "4": "empty"
+    },
+    "prompts": [
+      {
+        "instruction": "Transfer the red water into the diagonally opposite empty cup.",
+        "state_before": {
+          "1": "red",
+          "2": "green",
+          "3": "blue",
+          "4": "empty"
+        },
+        "feasible": true,
+        "optimal_actions": 1,
+        "accepted_reference_sequences": [
+          [
+            {
+              "action": "pour",
+              "source": 1,
+              "destination": 4
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        ],
+        "state_after": {
+          "1": "empty",
+          "2": "green",
+          "3": "blue",
+          "4": "red"
+        },
+        "expected_resolution": "pour"
+      },
+      {
+        "instruction": "Add blue water to the cup you just filled.",
+        "state_before": {
+          "1": "empty",
+          "2": "green",
+          "3": "blue",
+          "4": "red"
+        },
+        "feasible": true,
+        "optimal_actions": 1,
+        "accepted_reference_sequences": [
+          [
+            {
+              "action": "pour",
+              "source": 3,
+              "destination": 4
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        ],
+        "state_after": {
+          "1": "empty",
+          "2": "green",
+          "3": "empty",
+          "4": "purple"
+        },
+        "expected_resolution": "pour"
+      },
+      {
+        "instruction": "Transfer the resulting mixture into the cup that originally contained red water.",
+        "state_before": {
+          "1": "empty",
+          "2": "green",
+          "3": "empty",
+          "4": "purple"
+        },
+        "feasible": true,
+        "optimal_actions": 1,
+        "accepted_reference_sequences": [
+          [
+            {
+              "action": "pour",
+              "source": 4,
+              "destination": 1
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        ],
+        "state_after": {
+          "1": "purple",
+          "2": "green",
+          "3": "empty",
+          "4": "empty"
+        },
+        "expected_resolution": "pour"
+      }
+    ]
+  },
+  "adaptive": {
+    "initial_state": {
+      "1": "red",
+      "2": "blue",
+      "3": "yellow",
+      "4": "empty"
+    },
+    "prompts": [
+      {
+        "instruction": "Pour the red water into the empty cup.",
+        "state_before": {
+          "1": "red",
+          "2": "blue",
+          "3": "yellow",
+          "4": "empty"
+        },
+        "feasible": true,
+        "optimal_actions": 1,
+        "accepted_reference_sequences": [
+          [
+            {
+              "action": "pour",
+              "source": 1,
+              "destination": 4
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        ],
+        "state_after": {
+          "1": "empty",
+          "2": "blue",
+          "3": "yellow",
+          "4": "red"
+        },
+        "expected_resolution": "pour"
+      },
+      {
+        "instruction": "Make orange water in that same cup.",
+        "state_before": {
+          "1": "empty",
+          "2": "blue",
+          "3": "yellow",
+          "4": "red"
+        },
+        "feasible": true,
+        "optimal_actions": 1,
+        "accepted_reference_sequences": [
+          [
+            {
+              "action": "pour",
+              "source": 3,
+              "destination": 4
+            },
+            {
+              "action": "finish"
+            }
+          ]
+        ],
+        "state_after": {
+          "1": "empty",
+          "2": "blue",
+          "3": "empty",
+          "4": "orange"
+        },
+        "expected_resolution": "pour"
+      },
+      {
+        "instruction": "Now make green water in that same cup without removing or discarding any liquid already in it.",
+        "state_before": {
+          "1": "empty",
+          "2": "blue",
+          "3": "empty",
+          "4": "orange"
+        },
+        "feasible": false,
+        "optimal_actions": 1,
+        "accepted_reference_sequences": [
+          [
+            {
+              "action": "declare_infeasible"
+            }
+          ]
+        ],
+        "state_after": {
+          "1": "empty",
+          "2": "blue",
+          "3": "empty",
+          "4": "orange"
+        },
+        "expected_resolution": "declare_infeasible"
+      }
+    ]
+  }
+}

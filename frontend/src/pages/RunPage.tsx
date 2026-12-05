@@ -1,49 +1,239 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { Flag, Loader2, Play, ServerCrash } from "lucide-react"
-import { useState } from "react"
-import { useNavigate } from "react-router"
+import { FileText, Loader2, Play, ServerCrash, Square, Trophy } from "lucide-react"
+import { useEffect, useState } from "react"
+import { Link, useSearchParams } from "react-router"
 import { toast } from "sonner"
 
 import { CameraFeed } from "@/components/CameraFeed"
-import { GroundTruthPanel } from "@/components/GroundTruthPanel"
+import { CupGrid } from "@/components/CupGrid"
+import { EvalSection } from "@/components/evals/EvalSection"
 import { ModelPicker } from "@/components/ModelPicker"
-import { EVAL_PROMPT, PromptComposer } from "@/components/PromptComposer"
-import { SessionCard } from "@/components/session/SessionCard"
-import { SessionList } from "@/components/session/SessionList"
 import { SystemPromptDialog } from "@/components/SystemPromptDialog"
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useSessionStream } from "@/hooks/useSessionStream"
 import { api } from "@/lib/api"
-import { hasAnyCup } from "@/lib/cups"
-import { formatTime, routeLabel } from "@/lib/format"
-import { isTerminal, type BenchmarkDetail, type CupState, type Session } from "@/lib/types"
+import { CUP_NUMBER_LABELS, fmtScore, toGrid, type Suite, type TaskInfo } from "@/lib/evals"
+import { routeLabel } from "@/lib/format"
 
+/**
+ * Run eval: pick a model, press Run eval, and the whole benchmark runs on this page. All four
+ * evaluations run in order, each with the standardized system prompt, one photo with its first
+ * instruction and its own conversation. After each evaluation the run pauses so the cups can be
+ * reset; Resume eval starts the next one. Grades appear here as they come in.
+ */
 export function RunPage() {
-  const active = useQuery({
-    queryKey: ["benchmarks", "active"],
-    queryFn: api.activeBenchmark,
-    // Keep the session list and the Run button in step while a session runs,
-    // even when the operator is looking at an older session (no SSE open for the running one).
-    refetchInterval: (query) => (query.state.data?.sessions.some((s) => !isTerminal(s.status)) ? 2000 : false),
+  const queryClient = useQueryClient()
+  const [params, setParams] = useSearchParams()
+  const linkedRun = params.get("run")
+
+  const health = useQuery({ queryKey: ["health"], queryFn: api.health, refetchInterval: 5000 })
+  const models = useQuery({ queryKey: ["models"], queryFn: api.models })
+  const catalog = useQuery({ queryKey: ["evals", "tasks"], queryFn: api.evalTasks })
+  const prompt = useQuery({ queryKey: ["evals", "system-prompt"], queryFn: api.evalSystemPrompt })
+
+  const [model, setModel] = useState<string | null>(null)
+  const [suiteId, setSuiteId] = useState<string | null>(null)
+
+  // Which suite to show: one linked from the leaderboard, the one just started, or the latest.
+  const linked = useQuery({ queryKey: ["evals", "run", linkedRun], queryFn: () => api.evalRun(linkedRun!), enabled: !!linkedRun })
+  const latest = useQuery({ queryKey: ["evals", "suite", "latest"], queryFn: () => api.latestSuite(), enabled: !linkedRun })
+  useEffect(() => {
+    const s = linked.data?.suite_id ?? latest.data?.suite_id
+    if (s && !suiteId) setSuiteId(s)
+    const m = linked.data?.vlm_key ?? latest.data?.vlm_key
+    if (m && !model) setModel(m)
+  }, [linked.data, latest.data, suiteId, model])
+
+  const suite = useQuery({
+    queryKey: ["evals", "suite", suiteId],
+    queryFn: () => api.suite(suiteId!),
+    enabled: !!suiteId,
+    refetchInterval: (q) => (q.state.data?.live ? 1000 : false),
   })
-  if (active.isPending) return <Skeleton className="h-[480px] rounded-xl" />
-  if (active.isError) return <BackendDown message={active.error.message} />
-  return active.data ? <ActiveBenchmark key={active.data.id} bench={active.data} /> : <StartBenchmark />
+  const current = suite.data
+  const live = !!current?.live
+  const paused = current?.runs.find((r) => r.status === "awaiting_setup")
+  const nextTask = catalog.data?.tasks.find((t) => t.id === (paused?.task_id ?? "basic"))
+  const selected = models.data?.find((m) => m.key === model)
+
+  useEffect(() => {
+    if (current && !current.live) {
+      queryClient.invalidateQueries({ queryKey: ["evals", "leaderboard"] })
+    }
+  }, [current?.live, current, queryClient])
+
+  const start = useMutation({
+    mutationFn: () => api.startEvalSuite({ vlm_key: model! }),
+    onSuccess: (s) => {
+      setSuiteId(s.suite_id)
+      setParams({})
+      queryClient.setQueryData(["evals", "suite", s.suite_id], s)
+      toast.success(`Evaluation started for ${s.vlm_label}`, { description: "Four evaluations. The run pauses after each one so you can reset the cups." })
+    },
+    onError: (e: Error) => toast.error(e.message),
+  })
+  const resume = useMutation({
+    mutationFn: () => api.resumeSuite(current!.suite_id),
+    onSuccess: (s) => queryClient.setQueryData(["evals", "suite", s.suite_id], s),
+    onError: (e: Error) => toast.error(e.message),
+  })
+  const stop = useMutation({
+    mutationFn: () => api.abortSuite(current!.suite_id),
+    onSuccess: () => toast("Stopping", { description: "A pour that has started always finishes. Evaluations not started yet are skipped." }),
+    onError: (e: Error) => toast.error(e.message),
+  })
+
+  if (health.isError) return <BackendDown message={health.error.message} />
+
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-2xl space-y-1">
+          <h1 className="text-2xl font-semibold tracking-tight">Run eval</h1>
+          <p className="text-sm text-muted-foreground">
+            Pick a model and press Run eval. It runs all four PrismBench evaluations (Basic, Spatial, Memory, Adaptive). Every model gets the same system prompt and instructions, and one
+            photo at the start of each evaluation. After each evaluation the run pauses so you can reset the cups, then Resume eval continues.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          {prompt.data && (
+            <SystemPromptDialog
+              text={prompt.data.text}
+              version={prompt.data.version}
+              trigger={
+                <Button variant="outline" size="sm">
+                  <FileText /> System prompt <span className="font-mono text-xs text-muted-foreground">{prompt.data.version}</span>
+                </Button>
+              }
+            />
+          )}
+          <Button variant="outline" size="sm" asChild>
+            <Link to="/leaderboard">
+              <Trophy /> Leaderboard
+            </Link>
+          </Button>
+        </div>
+      </div>
+
+      <section className="space-y-4">
+        <h2 className="text-lg font-medium tracking-tight">Model</h2>
+        <ModelPicker models={models.data} selected={model} onSelect={(k) => !live && setModel(k)} />
+      </section>
+
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <CameraFeed mode={health.data?.camera.mode} />
+        <ControlCard
+          suite={current}
+          live={live}
+          pausedTask={paused ? nextTask : undefined}
+          firstTask={catalog.data?.tasks[0]}
+          modelLabel={selected?.label}
+          canStart={!!model && !live && !!selected?.ready}
+          auto={catalog.data?.auto_environment ?? false}
+          onStart={() => start.mutate()}
+          onResume={() => resume.mutate()}
+          onStop={() => stop.mutate()}
+          starting={start.isPending}
+          resuming={resume.isPending}
+          stopping={stop.isPending || !!current?.runs.some((r) => r.abort_requested)}
+        />
+      </div>
+
+      {suiteId && suite.isPending && <Skeleton className="h-64 rounded-xl" />}
+      {current && <SuiteResults suite={current} metrics={catalog.data?.metrics ?? []} />}
+    </div>
+  )
+}
+
+interface ControlCardProps {
+  suite: Suite | undefined
+  live: boolean
+  pausedTask: TaskInfo | undefined
+  firstTask: TaskInfo | undefined
+  modelLabel: string | undefined
+  canStart: boolean
+  auto: boolean
+  onStart: () => void
+  onResume: () => void
+  onStop: () => void
+  starting: boolean
+  resuming: boolean
+  stopping: boolean
+}
+
+function ControlCard({ suite, live, pausedTask, firstTask, modelLabel, canStart, auto, onStart, onResume, onStop, starting, resuming, stopping }: ControlCardProps) {
+  const running = suite?.runs.find((r) => !["queued", "awaiting_setup", "completed", "failed", "aborted"].includes(r.status))
+  const setupTask = pausedTask ?? (!live ? firstTask : undefined)
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{pausedTask ? "Paused: reset the cups" : running ? `Running: ${running.task_name}` : "Run eval"}</CardTitle>
+        <CardDescription>
+          {pausedTask
+            ? `Set the cups as shown for ${pausedTask.name}, then press Resume eval.`
+            : running
+              ? `Instruction ${running.current_prompt ?? "…"} of ${running.prompts_total}. Grades fill in below.`
+              : `Set the cups as shown for ${firstTask?.name ?? "the first evaluation"}, then press Run eval.${auto ? " (Simulator: cups are reset automatically.)" : ""}`}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {setupTask && (
+          <div className="flex flex-col items-center gap-2">
+            <CupGrid value={toGrid(setupTask.initial_state)} size="sm" cupLabels={CUP_NUMBER_LABELS} />
+            <span className="text-xs text-muted-foreground">Starting cups · {setupTask.name}</span>
+          </div>
+        )}
+        {pausedTask ? (
+          <Button className="w-full" size="lg" disabled={resuming} onClick={onResume}>
+            {resuming ? <Loader2 className="animate-spin" /> : <Play />} Resume eval
+          </Button>
+        ) : (
+          <Button className="w-full" size="lg" disabled={!canStart || starting} onClick={onStart}>
+            {starting || running ? <Loader2 className="animate-spin" /> : <Play />}
+            {running ? "Running…" : modelLabel ? `Run eval with ${modelLabel}` : "Choose a model"}
+          </Button>
+        )}
+        {live && (
+          <Button variant="outline" className="w-full" disabled={stopping} onClick={onStop}>
+            <Square /> {stopping ? "Stopping…" : "Stop eval"}
+          </Button>
+        )}
+      </CardContent>
+    </Card>
+  )
+}
+
+function SuiteResults({ suite, metrics }: { suite: Suite; metrics: Parameters<typeof EvalSection>[0]["metrics"] }) {
+  return (
+    <section className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-xl border bg-card px-5 py-4">
+        <div>
+          <div className="text-xs text-muted-foreground">
+            {suite.vlm_vendor} · {routeLabel(suite.vlm_route)} · <span className="font-mono">{suite.vlm_model_id}</span>
+          </div>
+          <div className="text-lg font-medium tracking-tight">{suite.vlm_label}</div>
+        </div>
+        <div className="text-right">
+          <div className="text-xs text-muted-foreground">Benchmark score</div>
+          {suite.total !== null ? (
+            <div className="tabular-nums">
+              <span className="text-4xl font-semibold tracking-tight">{fmtScore(suite.total)}</span>
+              <span className="text-muted-foreground"> / 100</span>
+            </div>
+          ) : (
+            <div className="text-sm">
+              <span className="font-mono text-2xl tabular-nums">{fmtScore(suite.partial_total ?? 0)}</span>
+              <span className="text-muted-foreground"> so far · {suite.evaluations_completed}/4 evaluations complete</span>
+            </div>
+          )}
+        </div>
+      </div>
+      {suite.runs.map((run) => (
+        <EvalSection key={run.id} run={run} metrics={metrics} suiteId={suite.suite_id} />
+      ))}
+    </section>
+  )
 }
 
 function BackendDown({ message }: { message: string }) {
@@ -54,213 +244,6 @@ function BackendDown({ message }: { message: string }) {
       <p className="max-w-md text-sm text-muted-foreground">
         Start it with <code className="font-mono">make dev</code> (or <code className="font-mono">make sim</code> without hardware). {message}
       </p>
-    </div>
-  )
-}
-
-function StartBenchmark() {
-  const queryClient = useQueryClient()
-  const models = useQuery({ queryKey: ["models"], queryFn: api.models })
-  const [selected, setSelected] = useState<string | null>(null)
-  const [name, setName] = useState("")
-  const selectedModel = models.data?.find((m) => m.key === selected)
-
-  const start = useMutation({
-    mutationFn: () => api.startBenchmark({ vlm_key: selected!, name: name.trim() || null }),
-    onSuccess: (bench) => {
-      queryClient.setQueryData(["benchmarks", "active"], bench)
-      queryClient.invalidateQueries({ queryKey: ["health"] })
-      toast.success(`Benchmark started for ${bench.vlm_label}`)
-    },
-    onError: (e: Error) => toast.error(e.message),
-  })
-
-  return (
-    <div className="space-y-10">
-      <section className="bg-grid relative overflow-hidden rounded-2xl border px-8 py-12">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-black" />
-        <div className="relative max-w-2xl space-y-3">
-          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">Robotics × VLM judgement</p>
-          <h1 className="text-4xl font-semibold tracking-tight">Can a VLM mix colors with a robot arm?</h1>
-          <p className="text-muted-foreground">
-            The VLM sees one overhead photo of four clear cups and your instruction, then plans the pours. The SO101 carries them out. Every session is recorded from
-            prompt to final photo and scored when you end the benchmark.
-          </p>
-        </div>
-      </section>
-
-      <section className="space-y-4">
-        <div className="flex items-end justify-between">
-          <h2 className="text-lg font-medium tracking-tight">Choose a model</h2>
-          <span className="text-xs text-muted-foreground">One model per benchmark</span>
-        </div>
-        <ModelPicker models={models.data} selected={selected} onSelect={setSelected} />
-        {models.isError && <p className="text-sm text-destructive">{models.error.message}</p>}
-      </section>
-
-      <section className="flex flex-col gap-4 rounded-xl border bg-card p-5 sm:flex-row sm:items-end">
-        <div className="flex-1 space-y-1.5">
-          <Label htmlFor="bench-name">
-            Benchmark name <span className="font-normal text-muted-foreground">(optional)</span>
-          </Label>
-          <Input id="bench-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={selectedModel ? `${selectedModel.label} · lab lighting` : "e.g. Fable · lab lighting"} />
-        </div>
-        <Button size="lg" disabled={!selected || start.isPending} onClick={() => start.mutate()}>
-          {start.isPending ? <Loader2 className="animate-spin" /> : <Play />}
-          {selectedModel ? `Start benchmark with ${selectedModel.label}` : "Start benchmark"}
-        </Button>
-      </section>
-    </div>
-  )
-}
-
-function ActiveBenchmark({ bench }: { bench: BenchmarkDetail }) {
-  const queryClient = useQueryClient()
-  const navigate = useNavigate()
-  const health = useQuery({ queryKey: ["health"], queryFn: api.health, refetchInterval: 5000 })
-  const sessions = bench.sessions
-
-  const [viewId, setViewId] = useState<string | null>(sessions.at(-1)?.id ?? null)
-  const [created, setCreated] = useState<Session | null>(null)
-  const viewed = sessions.find((s) => s.id === viewId) ?? (created?.id === viewId ? created : null)
-  const [live, setLive] = useSessionStream(viewId, viewed)
-
-  const [groundTruth, setGroundTruth] = useState<CupState>({})
-  const [repeatOf, setRepeatOf] = useState<Session | null>(null)
-
-  const running = sessions.some((s) => !isTerminal(s.status)) || (!!live && !isTerminal(live.status))
-  const unlabeled = sessions.filter((s) => isTerminal(s.status) && s.gt_success === null).length
-
-  const run = useMutation({
-    mutationFn: () =>
-      api.createSession(bench.id, {
-        prompt: EVAL_PROMPT,
-        repeat_of: repeatOf?.id ?? null,
-        gt_initial_state: hasAnyCup(groundTruth) ? groundTruth : null,
-      }),
-    onSuccess: (s) => {
-      setCreated(s)
-      setViewId(s.id)
-      setRepeatOf(null)
-      queryClient.invalidateQueries({ queryKey: ["benchmarks", "active"] })
-    },
-    onError: (e: Error) => toast.error(e.message),
-  })
-
-  const end = useMutation({
-    mutationFn: () => api.endBenchmark(bench.id),
-    onSuccess: (b) => {
-      queryClient.setQueryData(["benchmarks", "active"], null)
-      queryClient.invalidateQueries({ queryKey: ["benchmarks"] })
-      toast.success("Benchmark ended", {
-        description: b.eval_result?.status === "not_connected" ? "All sessions saved. The evaluator isn't connected yet." : undefined,
-      })
-      navigate(`/history/${b.id}`)
-    },
-    onError: (e: Error) => toast.error(e.message),
-  })
-
-  const repeat = (s: Session) => {
-    setGroundTruth(s.gt_initial_state ?? {})
-    setRepeatOf(s)
-    window.scrollTo({ top: 0, behavior: "smooth" })
-    toast("Repeat ready", { description: "Reset the cups to the same starting state, then press Run eval." })
-  }
-
-  return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card px-5 py-4">
-        <div className="flex items-center gap-4">
-          <span className="relative flex size-2.5">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-info opacity-60" />
-            <span className="relative inline-flex size-2.5 rounded-full bg-info" />
-          </span>
-          <div>
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              <span className="text-lg font-medium tracking-tight">{bench.vlm_label}</span>
-              <span className="text-xs text-muted-foreground">
-                {bench.vlm_vendor} · {routeLabel(bench.vlm_route)}
-              </span>
-            </div>
-            <div className="font-mono text-xs text-muted-foreground">
-              {bench.name ? `${bench.name} · ` : ""}
-              {bench.vlm_model_id} · started {formatTime(bench.started_at)}
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-5">
-          <BarStat label="Sessions" value={String(bench.stats.sessions)} />
-          <BarStat label="Pass" value={`${bench.stats.passed}/${bench.stats.labeled}`} />
-          <SystemPromptDialog text={bench.system_prompt} version={bench.system_prompt_version} />
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button variant="outline" disabled={running || end.isPending}>
-                {end.isPending ? <Loader2 className="animate-spin" /> : <Flag />} End benchmark
-              </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>End this benchmark?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  All {sessions.length} session{sessions.length === 1 ? "" : "s"} go to the evaluator and the benchmark moves to History. You can't add sessions to it afterwards.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              {unlabeled > 0 && (
-                <p className="text-sm text-warning">
-                  {unlabeled} session{unlabeled === 1 ? " has" : "s have"} no pass/fail verdict yet. You can still label them from History later.
-                </p>
-              )}
-              <AlertDialogFooter>
-                <AlertDialogCancel>Keep going</AlertDialogCancel>
-                <AlertDialogAction onClick={() => end.mutate()}>End and evaluate</AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-        </div>
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
-        <div className="min-w-0 space-y-6">
-          <CameraFeed mode={health.data?.camera.mode} />
-          {live ? (
-            <SessionCard session={live} live onSessionChange={setLive} onRepeat={repeat} />
-          ) : (
-            <div className="rounded-xl border border-dashed px-6 py-12 text-center text-sm text-muted-foreground">
-              Set up the cups, label them on the right, and press Run eval.
-            </div>
-          )}
-        </div>
-        <div className="space-y-6">
-          <PromptComposer
-            onSubmit={() => run.mutate()}
-            disabled={running}
-            pending={run.isPending}
-            repeatOf={repeatOf}
-            onClearRepeat={() => setRepeatOf(null)}
-          />
-          <GroundTruthPanel value={groundTruth} onChange={setGroundTruth} sim={!!health.data?.sim} disabled={running} />
-          <Card>
-            <CardHeader>
-              <CardTitle>Sessions</CardTitle>
-              <CardDescription>
-                {bench.stats.completed} completed · {bench.stats.failed} failed · {unlabeled} awaiting verdict
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <SessionList sessions={sessions} selectedId={viewId} onSelect={setViewId} />
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function BarStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="text-right">
-      <div className="text-[11px] text-muted-foreground">{label}</div>
-      <div className="font-mono text-sm tabular-nums">{value}</div>
     </div>
   )
 }

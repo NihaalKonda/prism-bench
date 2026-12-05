@@ -1,3 +1,4 @@
+import type { EvalRunDetail, EvalRunSummary, Leaderboard, Review, Suite, TaskCatalog, TaskId } from "./evals"
 import type {
   BenchmarkDetail,
   BenchmarkList,
@@ -63,5 +64,28 @@ export const api = {
     request<Session>(`/api/sessions/${id}/ground-truth`, { method: "PATCH", body: JSON.stringify(body) }),
 
   simState: () => request<SimState>("/api/sim/state"),
+
+  // Graded PrismBench evaluations
+  evalTasks: () => request<TaskCatalog>("/api/evals/tasks"),
+  evalSystemPrompt: () => request<{ text: string; version: string }>("/api/evals/system-prompt"),
+  startEvalSuite: (body: { vlm_key: string; task_ids?: TaskId[] }) => post<Suite>("/api/evals/runs", body),
+  suite: (id: string) => request<Suite>(`/api/evals/suites/${id}`),
+  latestSuite: (vlmKey?: string) => request<Suite | null>(`/api/evals/suites/latest${vlmKey ? `?vlm_key=${encodeURIComponent(vlmKey)}` : ""}`),
+  resumeSuite: (id: string) => post<Suite>(`/api/evals/suites/${id}/resume`),
+  abortSuite: (id: string) => post<Suite>(`/api/evals/suites/${id}/abort`),
+  evalRuns: () => request<EvalRunSummary[]>("/api/evals/runs"),
+  evalRun: (id: string) => request<EvalRunDetail>(`/api/evals/runs/${id}`),
+  abortEvalRun: (id: string) => post<EvalRunDetail>(`/api/evals/runs/${id}/abort`),
+  regradeEvalRun: (id: string) => post<EvalRunDetail>(`/api/evals/runs/${id}/regrade`),
+  reviewEvalRun: (id: string, body: Review) => request<EvalRunDetail>(`/api/evals/runs/${id}/review`, { method: "PATCH", body: JSON.stringify(body) }),
+  deleteEvalRun: (id: string) => request<{ ok: boolean }>(`/api/evals/runs/${id}`, { method: "DELETE" }),
+  leaderboard: (mode: "symbolic" | "verified") => request<Leaderboard>(`/api/evals/leaderboard?mode=${mode}`),
+  evalExports: {
+    traces: "/api/evals/export/traces.json",
+    resultsJson: (mode: string) => `/api/evals/export/results.json?mode=${mode}`,
+    resultsCsv: (mode: string) => `/api/evals/export/results.csv?mode=${mode}`,
+    runsCsv: "/api/evals/export/runs.csv",
+    runTrace: (id: string) => `/api/evals/runs/${id}/trace.json`,
+  },
   setSimState: (cups: CupState) => post<SimState>("/api/sim/state", { cups }),
 }

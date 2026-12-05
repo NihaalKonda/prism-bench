@@ -18,6 +18,7 @@ export function TopNav() {
         <nav className="flex items-center gap-1 text-sm">
           <Tab to="/">Run</Tab>
           <Tab to="/history">History</Tab>
+          <Tab to="/leaderboard">Leaderboard</Tab>
         </nav>
         <div className="ml-auto flex items-center gap-3">
           <HardwareStatus />

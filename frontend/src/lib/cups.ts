@@ -26,12 +26,14 @@ export const CUP_OPTIONS: { value: string; label: string; color: string | null }
   { value: "purple", label: "Purple", color: "#7e22ce" },
   { value: "orange", label: "Orange", color: "#ea580c" },
   { value: "brown", label: "Brown", color: "#7c4a21" },
+  { value: "black", label: "Black", color: "#18181b" },
 ]
 
 const COLOR_WORDS: [RegExp, string][] = [
   [/\b(purple|violet|magenta)\b/, "purple"],
   [/\borange\b/, "orange"],
   [/\bbrown\b/, "brown"],
+  [/\bblack\b/, "black"],
   [/\b(green|teal|lime)\b/, "green"],
   [/\byellow\b/, "yellow"],
   [/\bred\b/, "red"],

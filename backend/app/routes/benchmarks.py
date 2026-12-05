@@ -12,7 +12,7 @@ from sqlmodel import col, select
 from ..db import db
 from ..eval import EvalResult
 from ..eval.payload import build_payload
-from ..models import TERMINAL_STATUSES, Benchmark, BenchSession, utcnow
+from ..models import TERMINAL_STATUSES, Benchmark, BenchSession, EvalRun, utcnow
 from ..pipeline import SessionRun
 from ..prompts import render_system_prompt
 from ..runtime import Runtime, get_runtime
@@ -119,6 +119,8 @@ async def create_session(bench_id: str, body: CreateSession, rt: Runtime = Depen
         running = s.exec(select(BenchSession).where(col(BenchSession.status).not_in(TERMINAL_STATUSES))).first()
         if running is not None or rt.robot_lock.locked():
             raise HTTPException(409, "A session is already running")
+        if s.exec(select(EvalRun).where(col(EvalRun.status).not_in(TERMINAL_STATUSES))).first() is not None:
+            raise HTTPException(409, "A graded evaluation is running")
         if body.repeat_of:
             original = s.get(BenchSession, body.repeat_of)
             if original is None or original.benchmark_id != bench_id:

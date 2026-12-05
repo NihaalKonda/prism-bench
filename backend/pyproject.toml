@@ -25,5 +25,6 @@ dev = ["pytest>=8", "httpx>=0.27"]
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["."]
+testpaths = ["tests", "grading"]
+pythonpath = [".", "grading"]
+python_files = ["test_*.py"]

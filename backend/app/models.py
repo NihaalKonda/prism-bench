@@ -94,3 +94,59 @@ class BenchSession(SQLModel, table=True):
     gt_initial_state: Optional[dict[str, Any]] = Field(default=None, sa_column=Column(JSON))
     gt_success: Optional[bool] = None
     gt_notes: Optional[str] = Field(default=None, sa_column=Column(Text))
+
+
+class EvalRun(SQLModel, table=True):
+    """One graded PrismBench evaluation (basic | spatial | memory | adaptive) of one model.
+
+    `records` holds one entry per instruction in the grader's input format (response, actions)
+    plus evaluator-side extras (raw replies, timings, observations). `messages` is exactly what
+    the model saw, with images replaced by file references. Answer-key data never goes there.
+    """
+
+    __tablename__ = "eval_run"
+
+    id: str = Field(default_factory=new_id, primary_key=True)
+    suite_id: Optional[str] = Field(default=None, index=True)
+    suite_index: int = 0
+
+    vlm_key: str = Field(index=True)
+    vlm_label: str
+    vlm_vendor: Optional[str] = None
+    vlm_model_id: str
+    vlm_route: str
+    vlm_config: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+
+    task_id: str = Field(index=True)
+    system_prompt: str = Field(sa_column=Column(Text, nullable=False))
+    system_prompt_version: str
+    answer_key_version: str
+    environment: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+    notes: Optional[str] = Field(default=None, sa_column=Column(Text))
+
+    # queued | preparing | capturing_initial | running | capturing_final | completed | failed | aborted
+    status: str = Field(default="queued", index=True)
+    phase: Optional[str] = None  # planning | acting | pouring (while running)
+    current_prompt: Optional[int] = None
+    failure_kind: Optional[str] = None  # camera | vlm_api | robot | internal
+    error: Optional[str] = Field(default=None, sa_column=Column(Text))
+    created_at: datetime = Field(default_factory=utcnow)
+    started_at: Optional[datetime] = None
+    finished_at: Optional[datetime] = None
+    timings: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+
+    initial_image: Optional[str] = None
+    initial_image_raw: Optional[str] = None
+    initial_image_sha256: Optional[str] = None
+    final_image: Optional[str] = None
+    final_image_raw: Optional[str] = None
+    final_image_sha256: Optional[str] = None
+
+    messages: list[dict[str, Any]] = Field(default_factory=list, sa_column=Column(JSON))
+    records: list[dict[str, Any]] = Field(default_factory=list, sa_column=Column(JSON))
+
+    grade: Optional[dict[str, Any]] = Field(default=None, sa_column=Column(JSON))  # symbolic grade_task output
+    verified: Optional[dict[str, Any]] = Field(default=None, sa_column=Column(JSON))
+    review: Optional[dict[str, Any]] = Field(default=None, sa_column=Column(JSON))  # human labels
+    agreement: Optional[dict[str, Any]] = Field(default=None, sa_column=Column(JSON))
+    score: Optional[float] = None

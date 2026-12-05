@@ -27,6 +27,8 @@ class Runtime:
     bus: EventBus = field(default_factory=EventBus)
     robot_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
     aborts: dict[str, asyncio.Event] = field(default_factory=dict)
+    # Graded evaluations on hardware wait here until the operator confirms the cups are set up.
+    setups: dict[str, asyncio.Event] = field(default_factory=dict)
     tasks: set[asyncio.Task] = field(default_factory=set)
 
     def abort_event(self, session_id: str) -> asyncio.Event:
