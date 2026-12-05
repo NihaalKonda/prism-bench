@@ -27,7 +27,7 @@ Then use **Test vision** on each model card. It sends a red square and checks th
 
 1. Record the 12 directed pours as LeRobot episodes. Every episode should start and end at the same rest pose, out of the camera's view.
 2. In `backend/config/robot.yaml`, fill in the motion→episode map plus `port`, `robot_id`, `dataset_repo_id` and `replay_bin`.
-3. Test each motion with empty cups: `uv run python -m app.tools.robot_test pour_00_10`. Use `--list` to see all motions, or `--dry-run` to print the command without running it.
+3. Test each motion with empty cups: `uv run python -m app.tools.robot_test A_to_B`. Use `--list` to see all motions, or `--dry-run` to print the command without running it.
 
 ## Plug-in points
 

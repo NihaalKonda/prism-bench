@@ -7,6 +7,7 @@ This is a hackathon project (Robotics + VLMs track). It is a local platform that
 - 4 clear cups in a 2x2 grid, coordinates `(x,y)` = (column,row):
   - `(0,0)` top-left, `(1,0)` top-right
   - `(0,1)` bottom-left, `(1,1)` bottom-right
+  - The operator and the VLM name cups by letter: A top-left, B top-right, C bottom-left, D bottom-right.
 - The robot sits at the bottom of the image.
 - Each cup is empty, holds clear water, or holds colored water (starting colors: red, blue, green, yellow).
 - The robot's only action is to pick up one cup and pour it into another. The 12 directed pours are hand-recorded LeRobot episodes, played back with `lerobot-replay`.
@@ -61,7 +62,7 @@ End benchmark → payload of all sessions → Evaluator → History
   - `response_parser.py`
   - `fake.py`: dev-only fake VLM.
 - `robot/`:
-  - **`commands.py`**: the placeholder command language, `POUR (x1,y1) -> (x2,y2)` mapping to motion `pour_{x1}{y1}_{x2}{y2}`. At most 6 commands.
+  - **`commands.py`**: the command language, `POUR A -> B` (the older `POUR (x1,y1) -> (x2,y2)` is still accepted), mapping to motion `A_to_B`. At most 6 commands.
   - `lerobot_replay.py`
   - `sim.py`
 - `camera/`: `opencv_cam.py`, `sim_cam.py`, `imaging.py`.
@@ -73,7 +74,7 @@ End benchmark → payload of all sessions → Evaluator → History
 - `config/models.yaml`: routes and models.
 - `config/robot.yaml`: lerobot-replay settings and the motion→episode map.
 - `prompts/system_prompt.md`: template with `{{COMMAND_SPEC}}` and `{{OUTPUT_SCHEMA}}` placeholders.
-- `tests/`: 40 pytest tests.
+- `tests/`: 57 pytest tests.
 
 **Frontend files** (`frontend/src/`)
 - `pages/`:
@@ -104,7 +105,7 @@ cd frontend && npm run build   # tsc -b + vite build
 1. **Command language:** replace `backend/app/robot/commands.py`. Keep the exports `command_spec`, `validate_plan`, `RobotCommand.motion_key` and `ALL_MOTIONS`. The system prompt picks up the spec automatically.
 2. **Eval system:** implement `Evaluator` in `backend/app/eval/`, register it in `EVALUATORS`, and set `EVALUATOR=` in `.env`.
 3. **Modal endpoints:** base URL, model name and key for Kimi and GLM. GLM-5.4 on Modal is unconfirmed (Modal's public list showed GLM 5.3) and may need a self-hosted deployment with vision enabled.
-4. **Motions:** record the 12 episodes, each starting and ending at the rest pose out of the camera's view. Then fill in `robot.yaml` (episode map, port, robot_id, dataset). Test each with `uv run python -m app.tools.robot_test pour_00_10`.
+4. **Motions:** all 12 are recorded in `trajectories/<A_to_B…>` (one local dataset each, episode 0) and mapped in `robot.yaml`. Test each on the arm with `uv run python -m app.tools.robot_test A_to_B`.
 5. **Styling pass** on the frontend. The user said styling comes later.
 
 ## Gotchas

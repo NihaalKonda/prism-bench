@@ -17,18 +17,18 @@ OUTPUT_SCHEMA = """Reply with one JSON object and nothing else. You may wrap it 
 ```json
 {
   "observations": {
-    "(0,0)": "<contents of the top-left cup>",
-    "(1,0)": "<top-right>",
-    "(0,1)": "<bottom-left>",
-    "(1,1)": "<bottom-right>"
+    "A": "<contents of cup A (top-left)>",
+    "B": "<cup B (top-right)>",
+    "C": "<cup C (bottom-left)>",
+    "D": "<cup D (bottom-right)>"
   },
   "reasoning": "<a short explanation of your plan>",
   "feasible": true,
-  "commands": ["POUR (x1,y1) -> (x2,y2)"]
+  "commands": ["POUR A -> B"]
 }
 ```
 
-- observations: describe each cup as "empty", "clear water", or "<color> water" (for example "red water").
+- observations: one entry per cup letter. Describe each cup as "empty", "clear water", or "<color> water" (for example "red water").
 - feasible: false if the instruction cannot be achieved with the cups in the photo and the actions available. Then "commands" must be an empty list and "reasoning" must say why.
 - commands: the actions to run, in order. An empty list means the robot does nothing."""
 

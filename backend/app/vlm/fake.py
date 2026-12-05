@@ -7,7 +7,7 @@ import json
 import re
 import time
 
-from ..grid import CUP_KEYS, CUP_NAMES, GRID, Pos, cup_key
+from ..grid import CUP_KEYS, CUP_NAMES, GRID, LETTER_POS, Pos, cup_key, cup_letter
 from ..sim.world import SimWorld
 from .client import VLMResult
 
@@ -36,6 +36,26 @@ POSITION_WORDS: dict[str, Pos] = {
     "lower right": (1, 1),
 }
 _COORD_RE = re.compile(r"\(\s*([01])\s*,\s*([01])\s*\)")
+# "cup a" in any case, or a bare capital A-D ("pour A into B").
+_LETTER_RE = re.compile(r"\b[Cc]up\s+([A-Da-d])\b|\b([A-D])\b")
+
+
+def cup_mentions(prompt: str) -> list[Pos]:
+    """Cups the prompt names, in the order it names them: by letter, position words or (x,y)."""
+    found: list[tuple[int, Pos]] = []
+    for m in _LETTER_RE.finditer(prompt):
+        found.append((m.start(), LETTER_POS[(m.group(1) or m.group(2)).upper()]))
+    lower = prompt.lower()
+    for word, pos in POSITION_WORDS.items():
+        for m in re.finditer(re.escape(word), lower):
+            found.append((m.start(), pos))
+    for m in _COORD_RE.finditer(prompt):
+        found.append((m.start(), (int(m.group(1)), int(m.group(2)))))
+    out: list[Pos] = []
+    for _, pos in sorted(found):
+        if pos not in out:
+            out.append(pos)
+    return out
 
 
 class FakeVLMClient:
@@ -70,11 +90,21 @@ class FakeVLMClient:
         labels = self.world.labels()
         observations = {k: (v if v in ("empty", "clear water") else f"{v} water") for k, v in labels.items()}
         text = prompt.lower()
+        mentioned = cup_mentions(prompt)
+
+        if re.search(r"\bpour\b", text) and len(mentioned) >= 2:
+            src, dst = mentioned[0], mentioned[1]
+            if labels[cup_key(src)] == "empty":
+                return self._infeasible(observations, f"Cup {cup_letter(src)} is empty, so there is nothing to pour.")
+            return {
+                "observations": observations,
+                "reasoning": f"Pour cup {cup_letter(src)} ({CUP_NAMES[cup_key(src)]}) into cup {cup_letter(dst)} ({CUP_NAMES[cup_key(dst)]}).",
+                "feasible": True,
+                "commands": [f"POUR {cup_letter(src)} -> {cup_letter(dst)}"],
+            }
 
         color = next((c for c in RECIPES if re.search(rf"\b{c}\b", text)), None)
-        target = next((pos for word, pos in POSITION_WORDS.items() if word in text), None)
-        if target is None and (m := _COORD_RE.search(text)):
-            target = (int(m.group(1)), int(m.group(2)))
+        target = mentioned[0] if mentioned else None
         if color is None:
             return self._infeasible(observations, "I could not tell which color to make.")
         if target is None:
@@ -93,7 +123,7 @@ class FakeVLMClient:
                     break
                 sources.append(src)
             else:
-                commands = [f"POUR {cup_key(s)} -> {cup_key(target)}" for s in sources]
+                commands = [f"POUR {cup_letter(s)} -> {cup_letter(target)}" for s in sources]
                 used = ", ".join(f"{labels[cup_key(s)]} from the {CUP_NAMES[cup_key(s)]} cup" for s in sources)
                 return {
                     "observations": observations,

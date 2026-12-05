@@ -1,9 +1,9 @@
 """Play one recorded motion on the real arm, outside the UI.
 
-  uv run python -m app.tools.robot_test pour_00_10
-  uv run python -m app.tools.robot_test "POUR (0,0) -> (1,0)"
+  uv run python -m app.tools.robot_test A_to_B
+  uv run python -m app.tools.robot_test "POUR A -> B"
   uv run python -m app.tools.robot_test --list
-  uv run python -m app.tools.robot_test pour_00_10 --dry-run   # print the lerobot-replay command only
+  uv run python -m app.tools.robot_test A_to_B --dry-run   # print the lerobot-replay command only
 """
 
 import argparse
@@ -17,15 +17,15 @@ from ..settings import get_settings
 
 
 def _command_for(arg: str) -> RobotCommand:
-    if arg in ALL_MOTIONS:  # pour_<x1><y1>_<x2><y2>
-        a, b = arg.removeprefix("pour_").split("_")
-        return parse_command(f"POUR ({a[0]},{a[1]}) -> ({b[0]},{b[1]})")
+    if arg.upper().replace("_TO_", "_to_") in ALL_MOTIONS:  # A_to_B
+        a, b = arg.upper().split("_TO_")
+        return parse_command(f"POUR {a} -> {b}")
     return parse_command(arg)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("motion", nargs="?", help="motion key (pour_00_10) or command text")
+    parser.add_argument("motion", nargs="?", help="motion key (A_to_B) or command text")
     parser.add_argument("--list", action="store_true", help="show the motion -> episode map")
     parser.add_argument("--dry-run", action="store_true", help="print the command without running it")
     args = parser.parse_args()
@@ -33,7 +33,8 @@ def main() -> int:
     adapter = LeRobotReplayAdapter(LeRobotConfig.load(get_settings().config_dir / "robot.yaml"))
     if args.list or not args.motion:
         for key in ALL_MOTIONS:
-            print(f"{key}: episode {adapter.cfg.motions.get(key)}")
+            root = adapter.cfg.root_for(key)
+            print(f"{key}: episode {adapter.cfg.motions.get(key)}" + (f"  ({root})" if root else ""))
         status = adapter.status()
         for issue in status["issues"]:
             print(f"! {issue}")
@@ -49,7 +50,7 @@ def main() -> int:
         print(f"error: {cmd.motion_key} has no episode in config/robot.yaml", file=sys.stderr)
         return 2
     print(f"{cmd.describe()} -> {cmd.motion_key} (episode {episode})")
-    print("$ " + shlex.join(adapter.build_argv(episode)))
+    print("$ " + shlex.join(adapter.build_argv(cmd.motion_key, episode)))
     if args.dry_run:
         return 0
     result = asyncio.run(adapter.execute(cmd))

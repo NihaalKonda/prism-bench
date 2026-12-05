@@ -6,11 +6,14 @@ export const CUP_LAYOUT: CupKey[][] = [
   ["(0,1)", "(1,1)"],
 ]
 
+/** The letters the operator and the VLM use for each cup (matches trajectories/A_to_B etc.). */
+export const CUP_LETTERS: Record<CupKey, string> = { "(0,0)": "A", "(1,0)": "B", "(0,1)": "C", "(1,1)": "D" }
+
 export const CUP_NAMES: Record<CupKey, string> = {
-  "(0,0)": "Top left",
-  "(1,0)": "Top right",
-  "(0,1)": "Bottom left",
-  "(1,1)": "Bottom right",
+  "(0,0)": "Cup A · top left",
+  "(1,0)": "Cup B · top right",
+  "(0,1)": "Cup C · bottom left",
+  "(1,1)": "Cup D · bottom right",
 }
 
 export const CUP_OPTIONS: { value: string; label: string; color: string | null }[] = [

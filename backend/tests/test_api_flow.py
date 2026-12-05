@@ -32,7 +32,7 @@ def test_happy_path_through_end_and_export(client):
 
     assert s["status"] == "completed", s
     assert s["parse_ok"] and s["plan_feasible"] and s["plan_valid"]
-    assert [c["motion"] for c in s["plan_commands"]] == ["pour_00_10", "pour_01_10"]
+    assert [c["motion"] for c in s["plan_commands"]] == ["A_to_B", "C_to_B"]
     assert [e["status"] for e in s["execution"]] == ["done", "done"]
     assert s["vlm_model_match"] is True
     assert client.get("/api/sim/state").json()["cups"]["(1,0)"] == "purple"
@@ -131,3 +131,17 @@ def test_unparseable_reply_is_recorded_and_nothing_moves(client):
     s = wait_terminal(client, sid)
     assert s["status"] == "completed" and s["parse_ok"] is False and s["skip_reason"] == "parse_error"
     assert s["vlm_raw_text"] == "I'd pour red into blue." and s["execution"] == []
+
+
+def test_pour_cup_a_into_cup_b(client):
+    bench = start_benchmark(client)
+    client.post("/api/sim/state", json={"cups": START})
+    r = client.post(
+        f"/api/benchmarks/{bench['id']}/sessions",
+        json={"prompt": "Pour the water from cup A into cup B", "gt_initial_state": START},
+    )
+    s = wait_terminal(client, r.json()["id"])
+    assert s["status"] == "completed", s
+    assert s["plan_valid"] and [c["motion"] for c in s["plan_commands"]] == ["A_to_B"]
+    cups = client.get("/api/sim/state").json()["cups"]
+    assert cups["(0,0)"] == "empty" and cups["(1,0)"] == "red"

@@ -2,6 +2,10 @@
 
 LeRobot runs from its own environment (replay_bin), so this backend never imports torch.
 No cameras are passed to replay: this backend keeps sole use of the overhead webcam.
+
+dataset_repo_id and dataset_root may contain {motion} (e.g. ../../trajectories/{motion}), so each
+pour can be its own single-episode dataset. A relative dataset_root is resolved from the
+directory that holds robot.yaml.
 """
 
 import asyncio
@@ -30,6 +34,7 @@ class LeRobotConfig:
     timeout_s: float = 120
     extra_args: list[str] = field(default_factory=list)
     motions: dict[str, int | None] = field(default_factory=dict)
+    base_dir: Path | None = None
 
     @classmethod
     def load(cls, path: Path) -> "LeRobotConfig":
@@ -42,11 +47,23 @@ class LeRobotConfig:
             port=str(lr.get("port", "")),
             robot_id=str(lr.get("robot_id", "")),
             dataset_repo_id=str(lr.get("dataset_repo_id", "")),
-            dataset_root=lr.get("dataset_root"),
+            dataset_root=lr.get("dataset_root") or None,
             timeout_s=float(lr.get("timeout_s", 120)),
             extra_args=[str(a) for a in (lr.get("extra_args") or [])],
             motions=motions,
+            base_dir=path.parent,
         )
+
+    def repo_id_for(self, motion: str) -> str:
+        return self.dataset_repo_id.replace("{motion}", motion)
+
+    def root_for(self, motion: str) -> Path | None:
+        if not self.dataset_root:
+            return None
+        root = Path(os.path.expanduser(str(self.dataset_root).replace("{motion}", motion)))
+        if not root.is_absolute() and self.base_dir is not None:
+            root = (self.base_dir / root).resolve()
+        return root
 
 
 class LeRobotReplayAdapter:
@@ -58,18 +75,19 @@ class LeRobotReplayAdapter:
     def available_motions(self) -> set[str]:
         return {k for k, ep in self.cfg.motions.items() if ep is not None and k in ALL_MOTIONS}
 
-    def build_argv(self, episode: int) -> list[str]:
+    def build_argv(self, motion: str, episode: int) -> list[str]:
         c = self.cfg
+        root = c.root_for(motion)
         argv = [
             os.path.expanduser(c.replay_bin),
             f"--robot.type={c.robot_type}",
             f"--robot.port={c.port}",
             f"--robot.id={c.robot_id}",
-            f"--dataset.repo_id={c.dataset_repo_id}",
+            f"--dataset.repo_id={c.repo_id_for(motion)}",
             f"--dataset.episode={episode}",
         ]
-        if c.dataset_root:
-            argv.append(f"--dataset.root={os.path.expanduser(c.dataset_root)}")
+        if root is not None:
+            argv.append(f"--dataset.root={root}")
         argv.extend(c.extra_args)
         return argv
 
@@ -82,6 +100,9 @@ class LeRobotReplayAdapter:
             issues.append("Set lerobot.port in config/robot.yaml (lerobot-find-port)")
         elif not os.path.exists(self.cfg.port):
             issues.append(f"Serial port not found: {self.cfg.port}")
+        missing = [k for k in sorted(self.available_motions()) if (r := self.cfg.root_for(k)) and not r.exists()]
+        if missing:
+            issues.append(f"Dataset folder not found for {', '.join(missing)}")
         mapped = len(self.available_motions())
         if mapped < len(ALL_MOTIONS):
             issues.append(f"{len(ALL_MOTIONS) - mapped} of {len(ALL_MOTIONS)} motions have no episode yet")
@@ -98,7 +119,7 @@ class LeRobotReplayAdapter:
         episode = self.cfg.motions.get(cmd.motion_key)
         if episode is None:
             return ExecResult(ok=False, exit_code=None, duration_ms=0, error=f"No episode mapped for {cmd.motion_key}")
-        argv = self.build_argv(episode)
+        argv = self.build_argv(cmd.motion_key, episode)
         started = time.monotonic()
         try:
             proc = await asyncio.create_subprocess_exec(
