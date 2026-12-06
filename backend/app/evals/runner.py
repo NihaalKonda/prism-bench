@@ -35,7 +35,8 @@ from .serialize import run_dict
 
 log = logging.getLogger(__name__)
 
-EVAL_TERMINAL = {"completed", "failed", "aborted"}
+# "superseded": replaced by a retry of the same evaluation; kept for the record, never scored.
+EVAL_TERMINAL = {"completed", "failed", "aborted", "superseded"}
 
 
 def bus_key(run_id: str) -> str:

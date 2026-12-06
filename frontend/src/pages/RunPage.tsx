@@ -35,23 +35,27 @@ export function RunPage() {
   const [model, setModel] = useState<string | null>(null)
   const [suiteId, setSuiteId] = useState<string | null>(null)
 
-  // Which suite to show: one linked from the leaderboard, the one just started, or the latest.
+  // Keep an explicitly opened or active suite; otherwise show the selected model's latest run.
   const linked = useQuery({ queryKey: ["evals", "run", linkedRun], queryFn: () => api.evalRun(linkedRun!), enabled: !!linkedRun })
-  const latest = useQuery({ queryKey: ["evals", "suite", "latest"], queryFn: () => api.latestSuite(), enabled: !linkedRun })
-  useEffect(() => {
-    const s = linked.data?.suite_id ?? latest.data?.suite_id
-    if (s && !suiteId) setSuiteId(s)
-    const m = linked.data?.vlm_key ?? latest.data?.vlm_key
-    if (m && !model) setModel(m)
-  }, [linked.data, latest.data, suiteId, model])
-
-  const suite = useQuery({
-    queryKey: ["evals", "suite", suiteId],
-    queryFn: () => api.suite(suiteId!),
-    enabled: !!suiteId,
+  const latest = useQuery({
+    queryKey: ["evals", "suite", "latest", model],
+    queryFn: () => api.latestSuite(model ?? undefined),
+    enabled: !linkedRun && !suiteId,
     refetchInterval: (q) => (q.state.data?.live ? 1000 : false),
   })
-  const current = suite.data
+  useEffect(() => {
+    const m = linked.data?.vlm_key ?? latest.data?.vlm_key
+    if (m && !model) setModel(m)
+  }, [linked.data, latest.data, model])
+  const displayedSuiteId = suiteId ?? linked.data?.suite_id
+
+  const suite = useQuery({
+    queryKey: ["evals", "suite", displayedSuiteId],
+    queryFn: () => api.suite(displayedSuiteId!),
+    enabled: !!displayedSuiteId,
+    refetchInterval: (q) => (q.state.data?.live ? 1000 : false),
+  })
+  const current = displayedSuiteId ? suite.data : latest.data ?? undefined
   const live = !!current?.live
   const paused = current?.runs.find((r) => r.status === "awaiting_setup")
   const nextTask = catalog.data?.tasks.find((t) => t.id === (paused?.task_id ?? "basic"))
@@ -60,8 +64,12 @@ export function RunPage() {
   useEffect(() => {
     if (current && !current.live) {
       queryClient.invalidateQueries({ queryKey: ["evals", "leaderboard"] })
+      if (suiteId) {
+        setSuiteId(null)
+        queryClient.invalidateQueries({ queryKey: ["evals", "suite", "latest"] })
+      }
     }
-  }, [current?.live, current, queryClient])
+  }, [current?.live, current, queryClient, suiteId])
 
   const start = useMutation({
     mutationFn: () => api.startEvalSuite({ vlm_key: model! }),
@@ -92,7 +100,7 @@ export function RunPage() {
         <div className="max-w-2xl space-y-1">
           <h1 className="text-2xl font-semibold tracking-tight">Run eval</h1>
           <p className="text-sm text-muted-foreground">
-            Pick a model and press Run eval. It runs all four PrismBench evaluations (Basic, Spatial, Memory, Adaptive). Every model gets the same system prompt and instructions, and one
+            Pick a model and press Run eval. It runs all four PRISMBench evaluations (Basic, Spatial, Memory, Adaptive). Every model gets the same system prompt and instructions, and one
             photo at the start of each evaluation. After each evaluation the run pauses so you can reset the cups, then Resume eval continues.
           </p>
         </div>
@@ -118,7 +126,12 @@ export function RunPage() {
 
       <section className="space-y-4">
         <h2 className="text-lg font-medium tracking-tight">Model</h2>
-        <ModelPicker models={models.data} selected={model} onSelect={(k) => !live && setModel(k)} />
+        <ModelPicker models={models.data} selected={model} onSelect={(k) => {
+          if (live || start.isPending) return
+          setModel(k)
+          setSuiteId(null)
+          setParams({})
+        }} />
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
@@ -140,8 +153,14 @@ export function RunPage() {
         />
       </div>
 
-      {suiteId && suite.isPending && <Skeleton className="h-64 rounded-xl" />}
-      {current && <SuiteResults suite={current} metrics={catalog.data?.metrics ?? []} />}
+      {((displayedSuiteId && suite.isPending) || (!suiteId && !linkedRun && latest.isPending)) && <Skeleton className="h-64 rounded-xl" />}
+      {(suite.isError || (!suiteId && !linkedRun && latest.isError)) && (
+        <p className="text-sm text-destructive">{suite.error?.message ?? latest.error?.message}</p>
+      )}
+      {model && !linkedRun && !suiteId && latest.isSuccess && !latest.data && (
+        <p className="text-sm text-muted-foreground">No evaluations recorded for {selected?.label ?? model} yet.</p>
+      )}
+      {current && <SuiteResults suite={current} metrics={catalog.data?.metrics ?? []} onRetried={(s) => setSuiteId(s.suite_id)} />}
     </div>
   )
 }
@@ -204,7 +223,7 @@ function ControlCard({ suite, live, pausedTask, firstTask, modelLabel, canStart,
   )
 }
 
-function SuiteResults({ suite, metrics }: { suite: Suite; metrics: Parameters<typeof EvalSection>[0]["metrics"] }) {
+function SuiteResults({ suite, metrics, onRetried }: { suite: Suite; metrics: Parameters<typeof EvalSection>[0]["metrics"]; onRetried: (s: Suite) => void }) {
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-4 rounded-xl border bg-card px-5 py-4">
@@ -230,7 +249,7 @@ function SuiteResults({ suite, metrics }: { suite: Suite; metrics: Parameters<ty
         </div>
       </div>
       {suite.runs.map((run) => (
-        <EvalSection key={run.id} run={run} metrics={metrics} suiteId={suite.suite_id} />
+        <EvalSection key={run.id} run={run} metrics={metrics} suiteId={suite.suite_id} onRetried={onRetried} />
       ))}
     </section>
   )

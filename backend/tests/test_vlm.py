@@ -25,22 +25,23 @@ def test_models_match():
 
 
 def test_registry_readiness_follows_env(monkeypatch):
-    monkeypatch.delenv("AI_GATEWAY_API_KEY", raising=False)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
     monkeypatch.delenv("MODAL_KIMI_BASE_URL", raising=False)
     monkeypatch.delenv("MODAL_KIMI_MODEL", raising=False)
     reg = ModelRegistry(MODELS_YAML, dev_mode=False, world=None, fake_latency_s=0)
     keys = [s.key for s in reg.list()]
     assert keys == ["claude-fable-5.2", "gpt-6.2-astra", "gemini-4-neon", "kimi-k3.1-pro", "glm-5.4"]  # fake hidden
     claude = reg.get("claude-fable-5.2")
-    assert not claude.ready and any("AI_GATEWAY_API_KEY" in i for i in claude.issues)
+    assert not claude.ready and any("ANTHROPIC_API_KEY" in i for i in claude.issues)
     kimi = reg.get("kimi-k3.1-pro")
     assert kimi.model == "kimi-k3.1-pro"  # ${MODAL_KIMI_MODEL:-kimi-k3.1-pro}
     assert any("base URL" in i for i in kimi.issues)
 
-    monkeypatch.setenv("AI_GATEWAY_API_KEY", "test-key")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.setenv("ANTHROPIC_MODEL", "claude-fable-5-2")
     reg = ModelRegistry(MODELS_YAML, dev_mode=True, world=None, fake_latency_s=0)
     claude = reg.get("claude-fable-5.2")
-    assert claude.ready and claude.base_url == "https://ai-gateway.vercel.sh/v1"
-    assert claude.model == "anthropic/claude-fable-5.2"
+    assert claude.ready and claude.provider == "anthropic"
+    assert claude.model == "claude-fable-5-2"
     assert "test-key" not in str(claude.public())
     assert reg.get("fake").ready

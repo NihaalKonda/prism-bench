@@ -1,4 +1,4 @@
-# Prism Bench: context for agents
+# PRISM Bench: context for agents
 
 ## What this is
 This is a hackathon project (Robotics + VLMs track). It is a local platform that benchmarks how well a VLM judges a scene and plans actions when it drives a real **SO101 robot arm** to mix colored water.

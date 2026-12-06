@@ -70,6 +70,7 @@ def eval_client(tmp_path, monkeypatch):
     monkeypatch.setenv("FAKE_VLM_LATENCY_S", "0")
     monkeypatch.setenv("EVAL_MAX_ACTION_TURNS", "5")
     monkeypatch.setenv("AI_GATEWAY_API_KEY", "test-not-a-real-key")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-a-real-key")
     monkeypatch.setenv("FRONTEND_DIST", str(tmp_path / "no-dist"))
     from app.settings import get_settings
 

@@ -83,7 +83,7 @@
     "initial_state": {
       "1": "red",
       "2": "blue",
-      "3": "black",
+      "3": "clear",
       "4": "empty"
     },
     "prompts": [
@@ -92,7 +92,7 @@
         "state_before": {
           "1": "red",
           "2": "blue",
-          "3": "black",
+          "3": "clear",
           "4": "empty"
         },
         "feasible": true,
@@ -112,7 +112,7 @@
         "state_after": {
           "1": "empty",
           "2": "blue",
-          "3": "black",
+          "3": "clear",
           "4": "red"
         },
         "expected_resolution": "pour"
@@ -122,7 +122,7 @@
         "state_before": {
           "1": "empty",
           "2": "blue",
-          "3": "black",
+          "3": "clear",
           "4": "red"
         },
         "feasible": true,
@@ -137,7 +137,7 @@
         "state_after": {
           "1": "empty",
           "2": "blue",
-          "3": "black",
+          "3": "clear",
           "4": "red"
         },
         "expected_resolution": "skip"

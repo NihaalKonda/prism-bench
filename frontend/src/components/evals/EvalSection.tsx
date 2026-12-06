@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { ChevronRight, Download, RefreshCw, TriangleAlert } from "lucide-react"
+import { ChevronRight, Download, RefreshCw, RotateCcw, TriangleAlert } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -10,12 +10,25 @@ import { ReviewPanel } from "@/components/evals/ReviewPanel"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { api } from "@/lib/api"
-import { CUP_NUMBER_LABELS, fmtScore, isRunTerminal, PHASE_LABEL, toGrid, type EvalRunDetail, type MetricInfo } from "@/lib/evals"
+import { CUP_NUMBER_LABELS, fmtScore, isRunTerminal, PHASE_LABEL, toGrid, type EvalRunDetail, type GraderState, type MetricInfo, type Suite } from "@/lib/evals"
 import { formatMs } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 /** One evaluation of a suite: live progress, scores, per-instruction trace and evaluator tools. */
-export function EvalSection({ run, metrics, suiteId }: { run: EvalRunDetail; metrics: MetricInfo[]; suiteId: string }) {
+const describeState = (s: GraderState) =>
+  (["1", "2", "3", "4"] as const).map((k) => `Cup ${k}: ${s[k] ?? "?"}`).join("\n")
+
+export function EvalSection({
+  run,
+  metrics,
+  suiteId,
+  onRetried,
+}: {
+  run: EvalRunDetail
+  metrics: MetricInfo[]
+  suiteId: string
+  onRetried?: (suite: Suite) => void
+}) {
   const queryClient = useQueryClient()
   const live = !isRunTerminal(run.status) && run.status !== "queued" && run.status !== "awaiting_setup"
   const [open, setOpen] = useState(false)
@@ -29,6 +42,23 @@ export function EvalSection({ run, metrics, suiteId }: { run: EvalRunDetail; met
     },
     onError: (e: Error) => toast.error(e.message),
   })
+
+  const retry = useMutation({
+    mutationFn: () => api.retryEvalRun(run.id),
+    onSuccess: (s) => {
+      queryClient.setQueryData(["evals", "suite", s.suite_id], s)
+      queryClient.invalidateQueries({ queryKey: ["evals"] })
+      toast.success(`Retrying ${run.task_name}`, { description: "The old result no longer counts on the leaderboard." })
+      onRetried?.(s)
+    },
+    onError: (e: Error) => toast.error(e.message),
+  })
+  const askRetry = () => {
+    const setup = describeState(run.answer_key.initial_state)
+    if (window.confirm(`Retry ${run.task_name}?\n\nSet the cups to this evaluation's start first:\n${setup}\n\nThe arm moves as soon as the retry starts. The current result will be replaced and stop counting on the leaderboard.`)) {
+      retry.mutate()
+    }
+  }
 
   return (
     <Card className="gap-0 py-0">
@@ -59,7 +89,7 @@ export function EvalSection({ run, metrics, suiteId }: { run: EvalRunDetail; met
               <TriangleAlert className="mt-0.5 size-4 shrink-0" />
               <div>
                 {run.error}
-                {run.status !== "completed" && <div className="text-destructive/80">This evaluation is incomplete: unreached instructions score zero and the leaderboard lists it as incomplete.</div>}
+                {run.status !== "completed" && run.status !== "superseded" && <div className="text-destructive/80">This evaluation is incomplete: unreached instructions score zero and the leaderboard lists it as incomplete.</div>}
               </div>
             </div>
           )}
@@ -89,12 +119,17 @@ export function EvalSection({ run, metrics, suiteId }: { run: EvalRunDetail; met
                 <Stat label="Robot time" value={formatMs(run.supplementary.robot_ms)} />
                 <Stat label="Total" value={formatMs(run.supplementary.total_ms)} />
               </dl>
-              <p className="text-xs text-muted-foreground">Latency and time are supplementary, not part of the score.</p>
+              <p className="text-xs text-muted-foreground">Latency and time are supplementary, not part of the score. {run.supplementary.timing_source === "estimated" && "Timings and model call count are estimates based on other models; original timings were not recorded."}</p>
               {isRunTerminal(run.status) && (
                 <div className="flex flex-wrap gap-2">
                   <Button variant="outline" size="xs" disabled={regrade.isPending} onClick={() => regrade.mutate()} title="Recompute every grade from the saved trace: no model call, no robot">
                     <RefreshCw className={cn(regrade.isPending && "animate-spin")} /> Regrade
                   </Button>
+                  {run.status !== "superseded" && (
+                    <Button variant="outline" size="xs" disabled={retry.isPending} onClick={askRetry} title="Run this evaluation again with the same model; the new result replaces this one">
+                      <RotateCcw className={cn(retry.isPending && "animate-spin")} /> Retry
+                    </Button>
+                  )}
                   <Button variant="outline" size="xs" asChild>
                     <a href={api.evalExports.runTrace(run.id)} download>
                       <Download /> Trace JSON

@@ -1,4 +1,4 @@
-# PrismBench deterministic evaluation graders
+# PRISMBench deterministic evaluation graders
 
 Version 2 — aligned with the revised system prompt. Four standalone command-line entry points use a common Python scoring module. No dependencies, model API calls, or LLM judges. Python 3.9+.
 

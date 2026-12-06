@@ -22,8 +22,9 @@ def supplementary(run: EvalRun) -> dict[str, Any]:
         latencies += [a["vlm"]["latency_ms"] for a in rec.get("actions", []) if a.get("vlm")]
     t = run.timings or {}
     return {
-        "model_calls": len(latencies),
-        "avg_vlm_latency_ms": round(sum(latencies) / len(latencies)) if latencies else None,
+        "timing_source": t.get("source", "measured"),
+        "model_calls": len(latencies) if latencies else t.get("estimated_model_calls", 0),
+        "avg_vlm_latency_ms": round(sum(latencies) / len(latencies)) if latencies else t.get("estimated_avg_vlm_latency_ms"),
         "vlm_ms": t.get("vlm_ms"),
         "robot_ms": t.get("robot_ms"),
         "total_ms": t.get("total_ms"),

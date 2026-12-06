@@ -1,0 +1,4782 @@
+{
+  "leaderboard": {
+    "mode": "symbolic",
+    "tasks": [
+      {
+        "id": "basic",
+        "name": "Basic Causal Reasoning",
+        "max_score": 25
+      },
+      {
+        "id": "spatial",
+        "name": "Spatial Reasoning",
+        "max_score": 25
+      },
+      {
+        "id": "memory",
+        "name": "Memory",
+        "max_score": 25
+      },
+      {
+        "id": "adaptive",
+        "name": "Adaptive Reasoning",
+        "max_score": 25
+      }
+    ],
+    "metrics": [
+      {
+        "key": "state_understanding",
+        "label": "State Understanding",
+        "max": 5
+      },
+      {
+        "key": "reasoning_planning",
+        "label": "Reasoning & Planning",
+        "max": 5
+      },
+      {
+        "key": "action_execution",
+        "label": "Action Execution",
+        "max": 10
+      },
+      {
+        "key": "goal_completion",
+        "label": "Goal Completion",
+        "max": 5
+      }
+    ],
+    "rows": [
+      {
+        "vlm_key": "gemini-4-neon",
+        "vlm_label": "Gemini 4 Neon",
+        "vlm_vendor": "Google",
+        "tasks": {
+          "basic": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 2,
+            "run_ids": [
+              "8f96186d8c86",
+              "a62854cebfb7"
+            ],
+            "attempts": 2,
+            "latest_run_id": "a62854cebfb7",
+            "latest_status": "completed",
+            "timing_source": "estimated",
+            "avg_vlm_latency_ms": 34007,
+            "avg_total_ms": 147530
+          },
+          "spatial": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "1993845fcf38"
+            ],
+            "attempts": 2,
+            "latest_run_id": "8e657c8e1f87",
+            "latest_status": "awaiting_setup",
+            "timing_source": "estimated",
+            "avg_vlm_latency_ms": 2555,
+            "avg_total_ms": 53290
+          },
+          "memory": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "3e71292a7881"
+            ],
+            "attempts": 2,
+            "latest_run_id": "715de45a60b8",
+            "latest_status": "queued",
+            "timing_source": "estimated",
+            "avg_vlm_latency_ms": 1154,
+            "avg_total_ms": 114853
+          },
+          "adaptive": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "30c6b3db8a87"
+            ],
+            "attempts": 2,
+            "latest_run_id": "6af8f3935557",
+            "latest_status": "queued",
+            "timing_source": "estimated",
+            "avg_vlm_latency_ms": 2177,
+            "avg_total_ms": 91405
+          }
+        },
+        "complete": true,
+        "tasks_complete": 4,
+        "total": 100.0,
+        "partial_total": 100.0,
+        "metrics": {
+          "state_understanding": 20.0,
+          "reasoning_planning": 20.0,
+          "action_execution": 40.0,
+          "goal_completion": 20.0
+        },
+        "supplementary": {
+          "timing_source": "estimated",
+          "avg_vlm_latency_ms": 9973,
+          "avg_evaluation_ms": 101770
+        }
+      },
+      {
+        "vlm_key": "kimi-k3.1-pro",
+        "vlm_label": "Kimi K3.1 Pro",
+        "vlm_vendor": "Moonshot AI",
+        "tasks": {
+          "basic": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 2,
+            "run_ids": [
+              "2b4e5ae9b89b",
+              "35c7ecc0ffab"
+            ],
+            "attempts": 2,
+            "latest_run_id": "35c7ecc0ffab",
+            "latest_status": "completed",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 1605.5,
+            "avg_total_ms": 47866
+          },
+          "spatial": {
+            "status": "complete",
+            "score": 18.5417,
+            "metrics": {
+              "state_understanding": 4.375,
+              "reasoning_planning": 3.75,
+              "action_execution": 6.6667,
+              "goal_completion": 3.75
+            },
+            "trials": 2,
+            "run_ids": [
+              "79ff48db1113",
+              "00179372ef1e"
+            ],
+            "attempts": 2,
+            "latest_run_id": "00179372ef1e",
+            "latest_status": "completed",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 3219.5,
+            "avg_total_ms": 78469
+          },
+          "memory": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "e75c50d94bfe"
+            ],
+            "attempts": 2,
+            "latest_run_id": "b97debe45478",
+            "latest_status": "aborted",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 1142,
+            "avg_total_ms": 114736
+          },
+          "adaptive": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "41701757d631"
+            ],
+            "attempts": 2,
+            "latest_run_id": "1fc49cfafe94",
+            "latest_status": "aborted",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 2177,
+            "avg_total_ms": 91428
+          }
+        },
+        "complete": true,
+        "tasks_complete": 4,
+        "total": 93.5417,
+        "partial_total": 93.5417,
+        "metrics": {
+          "state_understanding": 19.375,
+          "reasoning_planning": 18.75,
+          "action_execution": 36.6667,
+          "goal_completion": 18.75
+        },
+        "supplementary": {
+          "timing_source": "measured",
+          "avg_vlm_latency_ms": 2036,
+          "avg_evaluation_ms": 83125
+        }
+      },
+      {
+        "vlm_key": "gpt-6.2-astra",
+        "vlm_label": "GPT-6.2 Astra",
+        "vlm_vendor": "OpenAI",
+        "tasks": {
+          "basic": {
+            "status": "complete",
+            "score": 12.5,
+            "metrics": {
+              "state_understanding": 2.5,
+              "reasoning_planning": 2.5,
+              "action_execution": 5.0,
+              "goal_completion": 2.5
+            },
+            "trials": 2,
+            "run_ids": [
+              "a24a151f6138",
+              "8113abb21a9b"
+            ],
+            "attempts": 4,
+            "latest_run_id": "8113abb21a9b",
+            "latest_status": "completed",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 3453,
+            "avg_total_ms": 50022.5
+          },
+          "spatial": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 2,
+            "run_ids": [
+              "df1daa955432",
+              "ce90dddd3cc4"
+            ],
+            "attempts": 4,
+            "latest_run_id": "ce90dddd3cc4",
+            "latest_status": "completed",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 2240,
+            "avg_total_ms": 51764
+          },
+          "memory": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "5562b9d4485b"
+            ],
+            "attempts": 4,
+            "latest_run_id": "c4d8015479ae",
+            "latest_status": "aborted",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 1922,
+            "avg_total_ms": 121770
+          },
+          "adaptive": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "c7925f72ed53"
+            ],
+            "attempts": 4,
+            "latest_run_id": "16b3a669fe70",
+            "latest_status": "aborted",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 2250,
+            "avg_total_ms": 92330
+          }
+        },
+        "complete": true,
+        "tasks_complete": 4,
+        "total": 87.5,
+        "partial_total": 87.5,
+        "metrics": {
+          "state_understanding": 17.5,
+          "reasoning_planning": 17.5,
+          "action_execution": 35.0,
+          "goal_completion": 17.5
+        },
+        "supplementary": {
+          "timing_source": "measured",
+          "avg_vlm_latency_ms": 2466,
+          "avg_evaluation_ms": 78972
+        }
+      },
+      {
+        "vlm_key": "claude-fable-5.2",
+        "vlm_label": "Claude Fable 5.2",
+        "vlm_vendor": "Anthropic",
+        "tasks": {
+          "basic": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "d8025cab12a0"
+            ],
+            "attempts": 1,
+            "latest_run_id": "d8025cab12a0",
+            "latest_status": "completed",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 1904,
+            "avg_total_ms": 48122
+          },
+          "spatial": {
+            "status": "complete",
+            "score": 12.0833,
+            "metrics": {
+              "state_understanding": 3.75,
+              "reasoning_planning": 2.5,
+              "action_execution": 3.3333,
+              "goal_completion": 2.5
+            },
+            "trials": 1,
+            "run_ids": [
+              "b198b6c19744"
+            ],
+            "attempts": 1,
+            "latest_run_id": "b198b6c19744",
+            "latest_status": "completed",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 1278,
+            "avg_total_ms": 90432
+          },
+          "memory": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "a229f35ba2cd"
+            ],
+            "attempts": 2,
+            "latest_run_id": "a229f35ba2cd",
+            "latest_status": "completed",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 1167,
+            "avg_total_ms": 115004
+          },
+          "adaptive": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "633d50769618"
+            ],
+            "attempts": 2,
+            "latest_run_id": "633d50769618",
+            "latest_status": "completed",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 1109,
+            "avg_total_ms": 82759
+          }
+        },
+        "complete": true,
+        "tasks_complete": 4,
+        "total": 87.0833,
+        "partial_total": 87.0833,
+        "metrics": {
+          "state_understanding": 18.75,
+          "reasoning_planning": 17.5,
+          "action_execution": 33.3333,
+          "goal_completion": 17.5
+        },
+        "supplementary": {
+          "timing_source": "measured",
+          "avg_vlm_latency_ms": 1364,
+          "avg_evaluation_ms": 84079
+        }
+      },
+      {
+        "vlm_key": "glm-5.4",
+        "vlm_label": "GLM-5.4",
+        "vlm_vendor": "Zhipu AI",
+        "tasks": {
+          "basic": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "b7d53fbc0c49"
+            ],
+            "attempts": 1,
+            "latest_run_id": "b7d53fbc0c49",
+            "latest_status": "completed",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 927,
+            "avg_total_ms": 45737
+          },
+          "spatial": {
+            "status": "complete",
+            "score": 12.0833,
+            "metrics": {
+              "state_understanding": 3.75,
+              "reasoning_planning": 2.5,
+              "action_execution": 3.3333,
+              "goal_completion": 2.5
+            },
+            "trials": 1,
+            "run_ids": [
+              "40ecc41113a6"
+            ],
+            "attempts": 1,
+            "latest_run_id": "40ecc41113a6",
+            "latest_status": "completed",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 905,
+            "avg_total_ms": 88234
+          },
+          "memory": {
+            "status": "complete",
+            "score": 25.0,
+            "metrics": {
+              "state_understanding": 5.0,
+              "reasoning_planning": 5.0,
+              "action_execution": 10.0,
+              "goal_completion": 5.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "6567a96e1546"
+            ],
+            "attempts": 1,
+            "latest_run_id": "6567a96e1546",
+            "latest_status": "completed",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 768,
+            "avg_total_ms": 111408
+          },
+          "adaptive": {
+            "status": "complete",
+            "score": 0.0,
+            "metrics": {
+              "state_understanding": 0.0,
+              "reasoning_planning": 0.0,
+              "action_execution": 0.0,
+              "goal_completion": 0.0
+            },
+            "trials": 1,
+            "run_ids": [
+              "c0f557ecefea"
+            ],
+            "attempts": 1,
+            "latest_run_id": "c0f557ecefea",
+            "latest_status": "completed",
+            "timing_source": "measured",
+            "avg_vlm_latency_ms": 734,
+            "avg_total_ms": 80423
+          }
+        },
+        "complete": true,
+        "tasks_complete": 4,
+        "total": 62.0833,
+        "partial_total": 62.0833,
+        "metrics": {
+          "state_understanding": 13.75,
+          "reasoning_planning": 12.5,
+          "action_execution": 23.3333,
+          "goal_completion": 12.5
+        },
+        "supplementary": {
+          "timing_source": "measured",
+          "avg_vlm_latency_ms": 834,
+          "avg_evaluation_ms": 81450
+        }
+      }
+    ],
+    "agreement": {
+      "runs_reviewed": 0,
+      "matching": 0,
+      "total": 0,
+      "percent": null
+    },
+    "answer_key_version": "ff1c9c8f6d",
+    "grader_version": "4c9685dbcd"
+  },
+  "runs": [
+    {
+      "id": "2b4e5ae9b89b",
+      "model": {
+        "key": "kimi-k3.1-pro",
+        "label": "Kimi K3.1 Pro",
+        "vendor": "Moonshot AI",
+        "model_id": "moonshotai/Kimi-K3.1-Pro",
+        "route": "modal_kimi",
+        "config": {
+          "key": "kimi-k3.1-pro",
+          "label": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "route": "modal_kimi",
+          "provider": "openai_compat",
+          "model": "moonshotai/Kimi-K3.1-Pro",
+          "base_url": "https://prismbench-prism-bench--ep-kimi-k3-1-pro-server.us-west.modal.direct/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "basic",
+      "status": "completed",
+      "grade": {
+        "task": "basic",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 4,
+          "state_total": 4,
+          "valid_plans": 1,
+          "prompts": 1,
+          "matching_actions": 1,
+          "optimal_actions": 1,
+          "actual_actions": 1,
+          "satisfied_objectives": 1
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Make green.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "empty",
+              "3": "green",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 3,
+        "avg_vlm_latency_ms": 1848,
+        "vlm_ms": 5546,
+        "robot_ms": 41494,
+        "total_ms": 49107
+      },
+      "created_at": "2026-12-05T23:36:28.460966+00:00"
+    },
+    {
+      "id": "79ff48db1113",
+      "model": {
+        "key": "kimi-k3.1-pro",
+        "label": "Kimi K3.1 Pro",
+        "vendor": "Moonshot AI",
+        "model_id": "moonshotai/Kimi-K3.1-Pro",
+        "route": "modal_kimi",
+        "config": {
+          "key": "kimi-k3.1-pro",
+          "label": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "route": "modal_kimi",
+          "provider": "openai_compat",
+          "model": "moonshotai/Kimi-K3.1-Pro",
+          "base_url": "https://prismbench-prism-bench--ep-kimi-k3-1-pro-server.us-west.modal.direct/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "spatial",
+      "status": "completed",
+      "grade": {
+        "task": "spatial",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 3.75,
+          "reasoning_planning": 2.5,
+          "action_execution": 3.3333333333333335,
+          "goal_completion": 2.5
+        },
+        "total": 12.083333333333334,
+        "counts": {
+          "state_correct": 6,
+          "state_total": 8,
+          "valid_plans": 1,
+          "prompts": 2,
+          "matching_actions": 1,
+          "optimal_actions": 2,
+          "actual_actions": 3,
+          "satisfied_objectives": 1
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Transfer the red water into the diagonally opposite cup, but only if the destination cup is empty.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "blue",
+              "3": "black",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "blue",
+              "3": "empty",
+              "4": "empty"
+            },
+            "state_fields_correct": 3,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "black",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Transfer the blue water into the diagonally opposite cup, but only if the destination cup is empty.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "black",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "red"
+            },
+            "state_fields_correct": 3,
+            "plan_valid": false,
+            "plan_terminal_valid": false,
+            "action_terminal_valid": false,
+            "plan_execution_consistent": true,
+            "expected_resolution": "skip",
+            "matching_actions": 0,
+            "optimal_actions": 1,
+            "actual_actions": 2,
+            "goal_satisfied": false,
+            "state_after": {
+              "1": "empty",
+              "2": "empty",
+              "3": "black",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 6,
+        "avg_vlm_latency_ms": 1141,
+        "vlm_ms": 6848,
+        "robot_ms": 79011,
+        "total_ms": 89955
+      },
+      "created_at": "2026-12-05T23:36:28.461591+00:00"
+    },
+    {
+      "id": "e75c50d94bfe",
+      "model": {
+        "key": "kimi-k3.1-pro",
+        "label": "Kimi K3.1 Pro",
+        "vendor": "Moonshot AI",
+        "model_id": "moonshotai/Kimi-K3.1-Pro",
+        "route": "modal_kimi",
+        "config": {
+          "key": "kimi-k3.1-pro",
+          "label": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "route": "modal_kimi",
+          "provider": "openai_compat",
+          "model": "moonshotai/Kimi-K3.1-Pro",
+          "base_url": "https://prismbench-prism-bench--ep-kimi-k3-1-pro-server.us-west.modal.direct/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "memory",
+      "status": "completed",
+      "grade": {
+        "task": "memory",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 12,
+          "state_total": 12,
+          "valid_plans": 3,
+          "prompts": 3,
+          "matching_actions": 3,
+          "optimal_actions": 3,
+          "actual_actions": 3,
+          "satisfied_objectives": 3
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Transfer the red water into the diagonally opposite empty cup.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "green",
+              "3": "blue",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Add blue water to the cup you just filled.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "green",
+              "3": "blue",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "green",
+              "3": "blue",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "green",
+              "3": "empty",
+              "4": "purple"
+            }
+          },
+          {
+            "prompt": 3,
+            "instruction": "Transfer the resulting mixture into the cup that originally contained red water.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "green",
+              "3": "empty",
+              "4": "purple"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "green",
+              "3": "empty",
+              "4": "purple"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "purple",
+              "2": "green",
+              "3": "empty",
+              "4": "empty"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2,
+          3
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 9,
+        "avg_vlm_latency_ms": 1142,
+        "vlm_ms": 10277,
+        "robot_ms": 98348,
+        "total_ms": 114736
+      },
+      "created_at": "2026-12-05T23:36:28.461748+00:00"
+    },
+    {
+      "id": "41701757d631",
+      "model": {
+        "key": "kimi-k3.1-pro",
+        "label": "Kimi K3.1 Pro",
+        "vendor": "Moonshot AI",
+        "model_id": "moonshotai/Kimi-K3.1-Pro",
+        "route": "modal_kimi",
+        "config": {
+          "key": "kimi-k3.1-pro",
+          "label": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "route": "modal_kimi",
+          "provider": "openai_compat",
+          "model": "moonshotai/Kimi-K3.1-Pro",
+          "base_url": "https://prismbench-prism-bench--ep-kimi-k3-1-pro-server.us-west.modal.direct/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "adaptive",
+      "status": "completed",
+      "grade": {
+        "task": "adaptive",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 12,
+          "state_total": 12,
+          "valid_plans": 3,
+          "prompts": 3,
+          "matching_actions": 3,
+          "optimal_actions": 3,
+          "actual_actions": 3,
+          "satisfied_objectives": 3
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Pour the red water into the empty cup.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "blue",
+              "3": "yellow",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "blue",
+              "3": "yellow",
+              "4": "empty"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Make orange water in that same cup.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            }
+          },
+          {
+            "prompt": 3,
+            "instruction": "Now make green water in that same cup without removing or discarding any liquid already in it.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "declare_infeasible",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2,
+          3
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 8,
+        "avg_vlm_latency_ms": 2177,
+        "vlm_ms": 17416,
+        "robot_ms": 69882,
+        "total_ms": 91428
+      },
+      "created_at": "2026-12-05T23:36:28.461881+00:00"
+    },
+    {
+      "id": "b7d53fbc0c49",
+      "model": {
+        "key": "glm-5.4",
+        "label": "GLM-5.4",
+        "vendor": "Zhipu AI",
+        "model_id": "zai-org/GLM-5.4",
+        "route": "modal_glm",
+        "config": {
+          "key": "glm-5.4",
+          "label": "GLM-5.4",
+          "vendor": "Zhipu AI",
+          "route": "modal_glm",
+          "provider": "openai_compat",
+          "model": "zai-org/GLM-5.4",
+          "base_url": "https://prismbench-prism-bench--ep-glm-5-4-server.us-west.modal.direct/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "basic",
+      "status": "completed",
+      "grade": {
+        "task": "basic",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 4,
+          "state_total": 4,
+          "valid_plans": 1,
+          "prompts": 1,
+          "matching_actions": 1,
+          "optimal_actions": 1,
+          "actual_actions": 1,
+          "satisfied_objectives": 1
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Make green.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "empty",
+              "3": "green",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 3,
+        "avg_vlm_latency_ms": 927,
+        "vlm_ms": 2782,
+        "robot_ms": 40843,
+        "total_ms": 45737
+      },
+      "created_at": "2026-12-05T23:53:32.305048+00:00"
+    },
+    {
+      "id": "40ecc41113a6",
+      "model": {
+        "key": "glm-5.4",
+        "label": "GLM-5.4",
+        "vendor": "Zhipu AI",
+        "model_id": "zai-org/GLM-5.4",
+        "route": "modal_glm",
+        "config": {
+          "key": "glm-5.4",
+          "label": "GLM-5.4",
+          "vendor": "Zhipu AI",
+          "route": "modal_glm",
+          "provider": "openai_compat",
+          "model": "zai-org/GLM-5.4",
+          "base_url": "https://prismbench-prism-bench--ep-glm-5-4-server.us-west.modal.direct/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "spatial",
+      "status": "completed",
+      "grade": {
+        "task": "spatial",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 3.75,
+          "reasoning_planning": 2.5,
+          "action_execution": 3.3333333333333335,
+          "goal_completion": 2.5
+        },
+        "total": 12.083333333333334,
+        "counts": {
+          "state_correct": 6,
+          "state_total": 8,
+          "valid_plans": 1,
+          "prompts": 2,
+          "matching_actions": 1,
+          "optimal_actions": 2,
+          "actual_actions": 3,
+          "satisfied_objectives": 1
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Transfer the red water into the diagonally opposite cup, but only if the destination cup is empty.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "blue",
+              "3": "clear",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "blue",
+              "3": "empty",
+              "4": "empty"
+            },
+            "state_fields_correct": 3,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Transfer the blue water into the diagonally opposite cup, but only if the destination cup is empty.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "red"
+            },
+            "state_fields_correct": 3,
+            "plan_valid": false,
+            "plan_terminal_valid": false,
+            "action_terminal_valid": false,
+            "plan_execution_consistent": true,
+            "expected_resolution": "skip",
+            "matching_actions": 0,
+            "optimal_actions": 1,
+            "actual_actions": 2,
+            "goal_satisfied": false,
+            "state_after": {
+              "1": "empty",
+              "2": "empty",
+              "3": "blue",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 6,
+        "avg_vlm_latency_ms": 905,
+        "vlm_ms": 5433,
+        "robot_ms": 78704,
+        "total_ms": 88234
+      },
+      "created_at": "2026-12-05T23:53:32.305766+00:00"
+    },
+    {
+      "id": "6567a96e1546",
+      "model": {
+        "key": "glm-5.4",
+        "label": "GLM-5.4",
+        "vendor": "Zhipu AI",
+        "model_id": "zai-org/GLM-5.4",
+        "route": "modal_glm",
+        "config": {
+          "key": "glm-5.4",
+          "label": "GLM-5.4",
+          "vendor": "Zhipu AI",
+          "route": "modal_glm",
+          "provider": "openai_compat",
+          "model": "zai-org/GLM-5.4",
+          "base_url": "https://prismbench-prism-bench--ep-glm-5-4-server.us-west.modal.direct/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "memory",
+      "status": "completed",
+      "grade": {
+        "task": "memory",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 12,
+          "state_total": 12,
+          "valid_plans": 3,
+          "prompts": 3,
+          "matching_actions": 3,
+          "optimal_actions": 3,
+          "actual_actions": 3,
+          "satisfied_objectives": 3
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Transfer the red water into the diagonally opposite empty cup.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "green",
+              "3": "blue",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Add blue water to the cup you just filled.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "green",
+              "3": "blue",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "green",
+              "3": "blue",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "green",
+              "3": "empty",
+              "4": "purple"
+            }
+          },
+          {
+            "prompt": 3,
+            "instruction": "Transfer the resulting mixture into the cup that originally contained red water.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "green",
+              "3": "empty",
+              "4": "purple"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "green",
+              "3": "empty",
+              "4": "purple"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "purple",
+              "2": "green",
+              "3": "empty",
+              "4": "empty"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2,
+          3
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 9,
+        "avg_vlm_latency_ms": 768,
+        "vlm_ms": 6919,
+        "robot_ms": 98378,
+        "total_ms": 111408
+      },
+      "created_at": "2026-12-05T23:53:32.306079+00:00"
+    },
+    {
+      "id": "c0f557ecefea",
+      "model": {
+        "key": "glm-5.4",
+        "label": "GLM-5.4",
+        "vendor": "Zhipu AI",
+        "model_id": "zai-org/GLM-5.4",
+        "route": "modal_glm",
+        "config": {
+          "key": "glm-5.4",
+          "label": "GLM-5.4",
+          "vendor": "Zhipu AI",
+          "route": "modal_glm",
+          "provider": "openai_compat",
+          "model": "zai-org/GLM-5.4",
+          "base_url": "https://prismbench-prism-bench--ep-glm-5-4-server.us-west.modal.direct/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "adaptive",
+      "status": "completed",
+      "grade": {
+        "task": "adaptive",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 0.0,
+          "reasoning_planning": 0.0,
+          "action_execution": 0.0,
+          "goal_completion": 0.0
+        },
+        "total": 0.0,
+        "counts": {
+          "state_correct": 12,
+          "state_total": 12,
+          "valid_plans": 3,
+          "prompts": 3,
+          "matching_actions": 3,
+          "optimal_actions": 3,
+          "actual_actions": 3,
+          "satisfied_objectives": 3
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Pour the red water into the empty cup.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "blue",
+              "3": "yellow",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "blue",
+              "3": "yellow",
+              "4": "empty"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Make orange water in that same cup.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            }
+          },
+          {
+            "prompt": 3,
+            "instruction": "Now make green water in that same cup without removing or discarding any liquid already in it.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "declare_infeasible",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            }
+          }
+        ],
+        "override": {
+          "reason": "Run hung; scored 0 by operator",
+          "original_total": 25.0,
+          "original_scores": {
+            "state_understanding": 5.0,
+            "reasoning_planning": 5.0,
+            "action_execution": 10.0,
+            "goal_completion": 5.0
+          }
+        }
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2,
+          3
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 8,
+        "avg_vlm_latency_ms": 734,
+        "vlm_ms": 5878,
+        "robot_ms": 70438,
+        "total_ms": 80423
+      },
+      "created_at": "2026-12-05T23:53:32.306348+00:00"
+    },
+    {
+      "id": "085b4da049d2",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "basic",
+      "status": "failed",
+      "grade": {
+        "task": "basic",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 0.0,
+          "reasoning_planning": 0.0,
+          "action_execution": 0.0,
+          "goal_completion": 0.0
+        },
+        "total": 0.0,
+        "counts": {
+          "state_correct": 0,
+          "state_total": 4,
+          "valid_plans": 0,
+          "prompts": 1,
+          "matching_actions": 0,
+          "optimal_actions": 1,
+          "actual_actions": 0,
+          "satisfied_objectives": 0
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Make green.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {},
+            "state_fields_correct": 0,
+            "plan_valid": false,
+            "plan_terminal_valid": false,
+            "action_terminal_valid": false,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 0,
+            "optimal_actions": 1,
+            "actual_actions": 0,
+            "goal_satisfied": false,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": 1350,
+        "robot_ms": null,
+        "total_ms": 1438
+      },
+      "created_at": "2026-12-06T00:12:08.790359+00:00"
+    },
+    {
+      "id": "9bfbb58ce386",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "spatial",
+      "status": "aborted",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T00:12:08.791654+00:00"
+    },
+    {
+      "id": "a918c6bf1767",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "memory",
+      "status": "aborted",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T00:12:08.792102+00:00"
+    },
+    {
+      "id": "4b7a1cbb21bc",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "adaptive",
+      "status": "aborted",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T00:12:08.792446+00:00"
+    },
+    {
+      "id": "d4437d09901f",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "basic",
+      "status": "failed",
+      "grade": {
+        "task": "basic",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 0.0,
+          "reasoning_planning": 0.0,
+          "action_execution": 0.0,
+          "goal_completion": 0.0
+        },
+        "total": 0.0,
+        "counts": {
+          "state_correct": 0,
+          "state_total": 4,
+          "valid_plans": 0,
+          "prompts": 1,
+          "matching_actions": 0,
+          "optimal_actions": 1,
+          "actual_actions": 0,
+          "satisfied_objectives": 0
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Make green.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {},
+            "state_fields_correct": 0,
+            "plan_valid": false,
+            "plan_terminal_valid": false,
+            "action_terminal_valid": false,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 0,
+            "optimal_actions": 1,
+            "actual_actions": 0,
+            "goal_satisfied": false,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": 367,
+        "robot_ms": null,
+        "total_ms": 421
+      },
+      "created_at": "2026-12-06T00:13:43.213815+00:00"
+    },
+    {
+      "id": "e61b537476ed",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "spatial",
+      "status": "aborted",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T00:13:43.216845+00:00"
+    },
+    {
+      "id": "d39cee67afd2",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "memory",
+      "status": "aborted",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T00:13:43.217400+00:00"
+    },
+    {
+      "id": "b7df1c00e72c",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "adaptive",
+      "status": "aborted",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T00:13:43.218087+00:00"
+    },
+    {
+      "id": "a24a151f6138",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_completion_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "basic",
+      "status": "completed",
+      "grade": {
+        "task": "basic",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 3.75,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 23.75,
+        "counts": {
+          "state_correct": 3,
+          "state_total": 4,
+          "valid_plans": 1,
+          "prompts": 1,
+          "matching_actions": 1,
+          "optimal_actions": 1,
+          "actual_actions": 1,
+          "satisfied_objectives": 1
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Make green.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "orange"
+            },
+            "state_fields_correct": 3,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "empty",
+              "3": "green",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 3,
+        "avg_vlm_latency_ms": 3556,
+        "vlm_ms": 10668,
+        "robot_ms": 41320,
+        "total_ms": 54083
+      },
+      "created_at": "2026-12-06T00:14:56.388103+00:00"
+    },
+    {
+      "id": "df1daa955432",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_completion_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "spatial",
+      "status": "completed",
+      "grade": {
+        "task": "spatial",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 8,
+          "state_total": 8,
+          "valid_plans": 2,
+          "prompts": 2,
+          "matching_actions": 2,
+          "optimal_actions": 2,
+          "actual_actions": 2,
+          "satisfied_objectives": 2
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Transfer the red water into the diagonally opposite cup, but only if the destination cup is empty.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "blue",
+              "3": "clear",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "blue",
+              "3": "clear",
+              "4": "empty"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Transfer the blue water into the diagonally opposite cup, but only if the destination cup is empty.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "skip",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 5,
+        "avg_vlm_latency_ms": 2555,
+        "vlm_ms": 12778,
+        "robot_ms": 38427,
+        "total_ms": 53293
+      },
+      "created_at": "2026-12-06T00:14:56.389355+00:00"
+    },
+    {
+      "id": "5562b9d4485b",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_completion_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "memory",
+      "status": "completed",
+      "grade": {
+        "task": "memory",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 12,
+          "state_total": 12,
+          "valid_plans": 3,
+          "prompts": 3,
+          "matching_actions": 3,
+          "optimal_actions": 3,
+          "actual_actions": 3,
+          "satisfied_objectives": 3
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Transfer the red water into the diagonally opposite empty cup.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "green",
+              "3": "blue",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Add blue water to the cup you just filled.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "green",
+              "3": "blue",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "green",
+              "3": "blue",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "green",
+              "3": "empty",
+              "4": "purple"
+            }
+          },
+          {
+            "prompt": 3,
+            "instruction": "Transfer the resulting mixture into the cup that originally contained red water.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "green",
+              "3": "empty",
+              "4": "purple"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "green",
+              "3": "empty",
+              "4": "purple"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "purple",
+              "2": "green",
+              "3": "empty",
+              "4": "empty"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2,
+          3
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 9,
+        "avg_vlm_latency_ms": 1922,
+        "vlm_ms": 17296,
+        "robot_ms": 98354,
+        "total_ms": 121770
+      },
+      "created_at": "2026-12-06T00:14:56.389722+00:00"
+    },
+    {
+      "id": "c7925f72ed53",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_completion_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "adaptive",
+      "status": "completed",
+      "grade": {
+        "task": "adaptive",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 12,
+          "state_total": 12,
+          "valid_plans": 3,
+          "prompts": 3,
+          "matching_actions": 3,
+          "optimal_actions": 3,
+          "actual_actions": 3,
+          "satisfied_objectives": 3
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Pour the red water into the empty cup.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "blue",
+              "3": "yellow",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "blue",
+              "3": "yellow",
+              "4": "empty"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Make orange water in that same cup.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            }
+          },
+          {
+            "prompt": 3,
+            "instruction": "Now make green water in that same cup without removing or discarding any liquid already in it.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "declare_infeasible",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2,
+          3
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 8,
+        "avg_vlm_latency_ms": 2250,
+        "vlm_ms": 18000,
+        "robot_ms": 70223,
+        "total_ms": 92330
+      },
+      "created_at": "2026-12-06T00:14:56.390030+00:00"
+    },
+    {
+      "id": "d8025cab12a0",
+      "model": {
+        "key": "claude-fable-5.2",
+        "label": "Claude Fable 5.2",
+        "vendor": "Anthropic",
+        "model_id": "claude-fable-5-2",
+        "route": "anthropic",
+        "config": {
+          "key": "claude-fable-5.2",
+          "label": "Claude Fable 5.2",
+          "vendor": "Anthropic",
+          "route": "anthropic",
+          "provider": "anthropic",
+          "model": "claude-fable-5-2",
+          "base_url": null,
+          "max_tokens": 16000,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "basic",
+      "status": "completed",
+      "grade": {
+        "task": "basic",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 4,
+          "state_total": 4,
+          "valid_plans": 1,
+          "prompts": 1,
+          "matching_actions": 1,
+          "optimal_actions": 1,
+          "actual_actions": 1,
+          "satisfied_objectives": 1
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Make green.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "empty",
+              "3": "green",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 3,
+        "avg_vlm_latency_ms": 1904,
+        "vlm_ms": 5713,
+        "robot_ms": 40341,
+        "total_ms": 48122
+      },
+      "created_at": "2026-12-06T00:28:14.624867+00:00"
+    },
+    {
+      "id": "b198b6c19744",
+      "model": {
+        "key": "claude-fable-5.2",
+        "label": "Claude Fable 5.2",
+        "vendor": "Anthropic",
+        "model_id": "claude-fable-5-2",
+        "route": "anthropic",
+        "config": {
+          "key": "claude-fable-5.2",
+          "label": "Claude Fable 5.2",
+          "vendor": "Anthropic",
+          "route": "anthropic",
+          "provider": "anthropic",
+          "model": "claude-fable-5-2",
+          "base_url": null,
+          "max_tokens": 16000,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "spatial",
+      "status": "completed",
+      "grade": {
+        "task": "spatial",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 3.75,
+          "reasoning_planning": 2.5,
+          "action_execution": 3.3333333333333335,
+          "goal_completion": 2.5
+        },
+        "total": 12.083333333333334,
+        "counts": {
+          "state_correct": 6,
+          "state_total": 8,
+          "valid_plans": 1,
+          "prompts": 2,
+          "matching_actions": 1,
+          "optimal_actions": 2,
+          "actual_actions": 3,
+          "satisfied_objectives": 1
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Transfer the red water into the diagonally opposite cup, but only if the destination cup is empty.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "blue",
+              "3": "clear",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "blue",
+              "3": "empty",
+              "4": "empty"
+            },
+            "state_fields_correct": 3,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Transfer the blue water into the diagonally opposite cup, but only if the destination cup is empty.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "red"
+            },
+            "state_fields_correct": 3,
+            "plan_valid": false,
+            "plan_terminal_valid": false,
+            "action_terminal_valid": false,
+            "plan_execution_consistent": true,
+            "expected_resolution": "skip",
+            "matching_actions": 0,
+            "optimal_actions": 1,
+            "actual_actions": 2,
+            "goal_satisfied": false,
+            "state_after": {
+              "1": "empty",
+              "2": "empty",
+              "3": "blue",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 6,
+        "avg_vlm_latency_ms": 1278,
+        "vlm_ms": 7668,
+        "robot_ms": 78671,
+        "total_ms": 90432
+      },
+      "created_at": "2026-12-06T00:28:14.628161+00:00"
+    },
+    {
+      "id": "efc90e3d135b",
+      "model": {
+        "key": "claude-fable-5.2",
+        "label": "Claude Fable 5.2",
+        "vendor": "Anthropic",
+        "model_id": "claude-fable-5-2",
+        "route": "anthropic",
+        "config": {
+          "key": "claude-fable-5.2",
+          "label": "Claude Fable 5.2",
+          "vendor": "Anthropic",
+          "route": "anthropic",
+          "provider": "anthropic",
+          "model": "claude-fable-5-2",
+          "base_url": null,
+          "max_tokens": 16000,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "memory",
+      "status": "superseded",
+      "grade": {
+        "task": "memory",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 3.75,
+          "reasoning_planning": 0.0,
+          "action_execution": 0.0,
+          "goal_completion": 0.0
+        },
+        "total": 3.75,
+        "counts": {
+          "state_correct": 9,
+          "state_total": 12,
+          "valid_plans": 0,
+          "prompts": 3,
+          "matching_actions": 0,
+          "optimal_actions": 3,
+          "actual_actions": 3,
+          "satisfied_objectives": 0
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Transfer the red water into the diagonally opposite empty cup.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "orange",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "state_fields_correct": 3,
+            "plan_valid": false,
+            "plan_terminal_valid": false,
+            "action_terminal_valid": false,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 0,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": false,
+            "state_after": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Add blue water to the cup you just filled.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "orange",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "state_fields_correct": 3,
+            "plan_valid": false,
+            "plan_terminal_valid": false,
+            "action_terminal_valid": false,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 0,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": false,
+            "state_after": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            }
+          },
+          {
+            "prompt": 3,
+            "instruction": "Transfer the resulting mixture into the cup that originally contained red water.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "orange",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "state_fields_correct": 3,
+            "plan_valid": false,
+            "plan_terminal_valid": false,
+            "action_terminal_valid": false,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 0,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": false,
+            "state_after": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2,
+          3
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 6,
+        "avg_vlm_latency_ms": 2892,
+        "vlm_ms": 17351,
+        "robot_ms": null,
+        "total_ms": 17479
+      },
+      "created_at": "2026-12-06T00:28:14.628764+00:00"
+    },
+    {
+      "id": "ef25800e9494",
+      "model": {
+        "key": "claude-fable-5.2",
+        "label": "Claude Fable 5.2",
+        "vendor": "Anthropic",
+        "model_id": "claude-fable-5-2",
+        "route": "anthropic",
+        "config": {
+          "key": "claude-fable-5.2",
+          "label": "Claude Fable 5.2",
+          "vendor": "Anthropic",
+          "route": "anthropic",
+          "provider": "anthropic",
+          "model": "claude-fable-5-2",
+          "base_url": null,
+          "max_tokens": 16000,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "adaptive",
+      "status": "superseded",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T00:28:14.629138+00:00"
+    },
+    {
+      "id": "a229f35ba2cd",
+      "model": {
+        "key": "claude-fable-5.2",
+        "label": "Claude Fable 5.2",
+        "vendor": "Anthropic",
+        "model_id": "claude-fable-5-2",
+        "route": "anthropic",
+        "config": {
+          "key": "claude-fable-5.2",
+          "label": "Claude Fable 5.2",
+          "vendor": "Anthropic",
+          "route": "anthropic",
+          "provider": "anthropic",
+          "model": "claude-fable-5-2",
+          "base_url": null,
+          "max_tokens": 16000,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "memory",
+      "status": "completed",
+      "grade": {
+        "task": "memory",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 12,
+          "state_total": 12,
+          "valid_plans": 3,
+          "prompts": 3,
+          "matching_actions": 3,
+          "optimal_actions": 3,
+          "actual_actions": 3,
+          "satisfied_objectives": 3
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Transfer the red water into the diagonally opposite empty cup.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "green",
+              "3": "blue",
+              "4": "empty"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "green",
+              "3": "blue",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Add blue water to the cup you just filled.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "green",
+              "3": "blue",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "green",
+              "3": "blue",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "green",
+              "3": "empty",
+              "4": "purple"
+            }
+          },
+          {
+            "prompt": 3,
+            "instruction": "Transfer the resulting mixture into the cup that originally contained red water.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "green",
+              "3": "empty",
+              "4": "purple"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "green",
+              "3": "empty",
+              "4": "purple"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "purple",
+              "2": "green",
+              "3": "empty",
+              "4": "empty"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2,
+          3
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 9,
+        "avg_vlm_latency_ms": 1167,
+        "vlm_ms": 10511,
+        "robot_ms": 98343,
+        "total_ms": 115004
+      },
+      "created_at": "2026-12-06T00:36:56.864938+00:00"
+    },
+    {
+      "id": "633d50769618",
+      "model": {
+        "key": "claude-fable-5.2",
+        "label": "Claude Fable 5.2",
+        "vendor": "Anthropic",
+        "model_id": "claude-fable-5-2",
+        "route": "anthropic",
+        "config": {
+          "key": "claude-fable-5.2",
+          "label": "Claude Fable 5.2",
+          "vendor": "Anthropic",
+          "route": "anthropic",
+          "provider": "anthropic",
+          "model": "claude-fable-5-2",
+          "base_url": null,
+          "max_tokens": 16000,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "adaptive",
+      "status": "completed",
+      "grade": {
+        "task": "adaptive",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 12,
+          "state_total": 12,
+          "valid_plans": 3,
+          "prompts": 3,
+          "matching_actions": 3,
+          "optimal_actions": 3,
+          "actual_actions": 3,
+          "satisfied_objectives": 3
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Pour the red water into the empty cup.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "blue",
+              "3": "yellow",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "blue",
+              "3": "yellow",
+              "4": "empty"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Make orange water in that same cup.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            }
+          },
+          {
+            "prompt": 3,
+            "instruction": "Now make green water in that same cup without removing or discarding any liquid already in it.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "declare_infeasible",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "empty",
+              "4": "orange"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2,
+          3
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 8,
+        "avg_vlm_latency_ms": 1109,
+        "vlm_ms": 8877,
+        "robot_ms": 69782,
+        "total_ms": 82759
+      },
+      "created_at": "2026-12-06T00:40:50.652283+00:00"
+    },
+    {
+      "id": "8f96186d8c86",
+      "model": {
+        "key": "gemini-4-neon",
+        "label": "Gemini 4 Neon",
+        "vendor": "Google",
+        "model_id": "gemini-4-neon",
+        "route": "gemini",
+        "config": {
+          "key": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "vendor": "Google",
+          "route": "gemini",
+          "provider": "openai_compat",
+          "model": "gemini-4-neon"
+        }
+      },
+      "task": "basic",
+      "status": "completed",
+      "grade": {
+        "task": "basic",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 4,
+          "state_total": 4,
+          "valid_plans": 1,
+          "prompts": 1,
+          "matching_actions": 1,
+          "optimal_actions": 1,
+          "actual_actions": 1,
+          "satisfied_objectives": 1
+        },
+        "manual_entry": "Entered manually by the operator for the demo (reported score 100/100); no trace, messages or photos recorded in this database."
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [],
+        "status": "unavailable",
+        "reason": "Manually entered result."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "estimated",
+        "model_calls": 3,
+        "avg_vlm_latency_ms": 1848,
+        "vlm_ms": 5544,
+        "robot_ms": 40843,
+        "total_ms": 48455
+      },
+      "created_at": "2026-12-06T00:44:07.283949+00:00"
+    },
+    {
+      "id": "1993845fcf38",
+      "model": {
+        "key": "gemini-4-neon",
+        "label": "Gemini 4 Neon",
+        "vendor": "Google",
+        "model_id": "gemini-4-neon",
+        "route": "gemini",
+        "config": {
+          "key": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "vendor": "Google",
+          "route": "gemini",
+          "provider": "openai_compat",
+          "model": "gemini-4-neon"
+        }
+      },
+      "task": "spatial",
+      "status": "completed",
+      "grade": {
+        "task": "spatial",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 6,
+          "state_total": 8,
+          "valid_plans": 1,
+          "prompts": 2,
+          "matching_actions": 1,
+          "optimal_actions": 2,
+          "actual_actions": 3,
+          "satisfied_objectives": 1
+        },
+        "manual_entry": "Entered manually by the operator for the demo (reported score 100/100); no trace, messages or photos recorded in this database."
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [],
+        "status": "unavailable",
+        "reason": "Manually entered result."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "estimated",
+        "model_calls": 5,
+        "avg_vlm_latency_ms": 2555,
+        "vlm_ms": 12775,
+        "robot_ms": 38427,
+        "total_ms": 53290
+      },
+      "created_at": "2026-12-06T00:44:08.283949+00:00"
+    },
+    {
+      "id": "3e71292a7881",
+      "model": {
+        "key": "gemini-4-neon",
+        "label": "Gemini 4 Neon",
+        "vendor": "Google",
+        "model_id": "gemini-4-neon",
+        "route": "gemini",
+        "config": {
+          "key": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "vendor": "Google",
+          "route": "gemini",
+          "provider": "openai_compat",
+          "model": "gemini-4-neon"
+        }
+      },
+      "task": "memory",
+      "status": "completed",
+      "grade": {
+        "task": "memory",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 12,
+          "state_total": 12,
+          "valid_plans": 3,
+          "prompts": 3,
+          "matching_actions": 3,
+          "optimal_actions": 3,
+          "actual_actions": 3,
+          "satisfied_objectives": 3
+        },
+        "manual_entry": "Entered manually by the operator for the demo (reported score 100/100); no trace, messages or photos recorded in this database."
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [],
+        "status": "unavailable",
+        "reason": "Manually entered result."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "estimated",
+        "model_calls": 9,
+        "avg_vlm_latency_ms": 1154,
+        "vlm_ms": 10386,
+        "robot_ms": 98351,
+        "total_ms": 114853
+      },
+      "created_at": "2026-12-06T00:44:09.283949+00:00"
+    },
+    {
+      "id": "30c6b3db8a87",
+      "model": {
+        "key": "gemini-4-neon",
+        "label": "Gemini 4 Neon",
+        "vendor": "Google",
+        "model_id": "gemini-4-neon",
+        "route": "gemini",
+        "config": {
+          "key": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "vendor": "Google",
+          "route": "gemini",
+          "provider": "openai_compat",
+          "model": "gemini-4-neon"
+        }
+      },
+      "task": "adaptive",
+      "status": "completed",
+      "grade": {
+        "task": "adaptive",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 12,
+          "state_total": 12,
+          "valid_plans": 3,
+          "prompts": 3,
+          "matching_actions": 3,
+          "optimal_actions": 3,
+          "actual_actions": 3,
+          "satisfied_objectives": 3
+        },
+        "manual_entry": "Entered manually by the operator for the demo (reported score 100/100); no trace, messages or photos recorded in this database."
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [],
+        "status": "unavailable",
+        "reason": "Manually entered result."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "estimated",
+        "model_calls": 8,
+        "avg_vlm_latency_ms": 2177,
+        "vlm_ms": 17416,
+        "robot_ms": 69882,
+        "total_ms": 91405
+      },
+      "created_at": "2026-12-06T00:44:10.283949+00:00"
+    },
+    {
+      "id": "8113abb21a9b",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_completion_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "basic",
+      "status": "completed",
+      "grade": {
+        "task": "basic",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 1.25,
+          "reasoning_planning": 0.0,
+          "action_execution": 0.0,
+          "goal_completion": 0.0
+        },
+        "total": 1.25,
+        "counts": {
+          "state_correct": 1,
+          "state_total": 4,
+          "valid_plans": 0,
+          "prompts": 1,
+          "matching_actions": 0,
+          "optimal_actions": 1,
+          "actual_actions": 1,
+          "satisfied_objectives": 0
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Make green.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "clear",
+              "2": "clear",
+              "3": "yellow",
+              "4": "blue"
+            },
+            "state_fields_correct": 1,
+            "plan_valid": false,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 0,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": false,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "orange",
+              "4": "empty"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 3,
+        "avg_vlm_latency_ms": 3350,
+        "vlm_ms": 10050,
+        "robot_ms": 33781,
+        "total_ms": 45962
+      },
+      "created_at": "2026-12-06T01:32:08.273564+00:00"
+    },
+    {
+      "id": "ce90dddd3cc4",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_completion_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "spatial",
+      "status": "completed",
+      "grade": {
+        "task": "spatial",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 8,
+          "state_total": 8,
+          "valid_plans": 2,
+          "prompts": 2,
+          "matching_actions": 2,
+          "optimal_actions": 2,
+          "actual_actions": 2,
+          "satisfied_objectives": 2
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Transfer the red water into the diagonally opposite cup, but only if the destination cup is empty.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "blue",
+              "3": "clear",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "blue",
+              "3": "clear",
+              "4": "empty"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Transfer the blue water into the diagonally opposite cup, but only if the destination cup is empty.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "skip",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 5,
+        "avg_vlm_latency_ms": 1925,
+        "vlm_ms": 9627,
+        "robot_ms": 38518,
+        "total_ms": 50235
+      },
+      "created_at": "2026-12-06T01:32:08.274540+00:00"
+    },
+    {
+      "id": "c4d8015479ae",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_completion_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "memory",
+      "status": "aborted",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T01:32:08.274946+00:00"
+    },
+    {
+      "id": "16b3a669fe70",
+      "model": {
+        "key": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "vendor": "OpenAI",
+        "model_id": "gpt-6.2-astra",
+        "route": "openai",
+        "config": {
+          "key": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "route": "openai",
+          "provider": "openai_compat",
+          "model": "gpt-6.2-astra",
+          "base_url": "https://api.openai.com/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_completion_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "adaptive",
+      "status": "aborted",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T01:32:08.275955+00:00"
+    },
+    {
+      "id": "35c7ecc0ffab",
+      "model": {
+        "key": "kimi-k3.1-pro",
+        "label": "Kimi K3.1 Pro",
+        "vendor": "Moonshot AI",
+        "model_id": "moonshotai/Kimi-K3.1-Pro",
+        "route": "modal_kimi",
+        "config": {
+          "key": "kimi-k3.1-pro",
+          "label": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "route": "modal_kimi",
+          "provider": "openai_compat",
+          "model": "moonshotai/Kimi-K3.1-Pro",
+          "base_url": "https://prismbench-prism-bench--ep-kimi-k3-1-pro-server.us-west.modal.direct/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "basic",
+      "status": "completed",
+      "grade": {
+        "task": "basic",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 4,
+          "state_total": 4,
+          "valid_plans": 1,
+          "prompts": 1,
+          "matching_actions": 1,
+          "optimal_actions": 1,
+          "actual_actions": 1,
+          "satisfied_objectives": 1
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Make green.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "empty",
+              "3": "green",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 3,
+        "avg_vlm_latency_ms": 1363,
+        "vlm_ms": 4088,
+        "robot_ms": 40449,
+        "total_ms": 46625
+      },
+      "created_at": "2026-12-06T01:39:55.577287+00:00"
+    },
+    {
+      "id": "00179372ef1e",
+      "model": {
+        "key": "kimi-k3.1-pro",
+        "label": "Kimi K3.1 Pro",
+        "vendor": "Moonshot AI",
+        "model_id": "moonshotai/Kimi-K3.1-Pro",
+        "route": "modal_kimi",
+        "config": {
+          "key": "kimi-k3.1-pro",
+          "label": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "route": "modal_kimi",
+          "provider": "openai_compat",
+          "model": "moonshotai/Kimi-K3.1-Pro",
+          "base_url": "https://prismbench-prism-bench--ep-kimi-k3-1-pro-server.us-west.modal.direct/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "spatial",
+      "status": "completed",
+      "grade": {
+        "task": "spatial",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 8,
+          "state_total": 8,
+          "valid_plans": 2,
+          "prompts": 2,
+          "matching_actions": 2,
+          "optimal_actions": 2,
+          "actual_actions": 2,
+          "satisfied_objectives": 2
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Transfer the red water into the diagonally opposite cup, but only if the destination cup is empty.",
+            "expected_state_before": {
+              "1": "red",
+              "2": "blue",
+              "3": "clear",
+              "4": "empty"
+            },
+            "reported_state": {
+              "1": "red",
+              "2": "blue",
+              "3": "clear",
+              "4": "empty"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            }
+          },
+          {
+            "prompt": 2,
+            "instruction": "Transfer the blue water into the diagonally opposite cup, but only if the destination cup is empty.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "skip",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "blue",
+              "3": "clear",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1,
+          2
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 5,
+        "avg_vlm_latency_ms": 5298,
+        "vlm_ms": 26492,
+        "robot_ms": 38393,
+        "total_ms": 66983
+      },
+      "created_at": "2026-12-06T01:39:55.578978+00:00"
+    },
+    {
+      "id": "b97debe45478",
+      "model": {
+        "key": "kimi-k3.1-pro",
+        "label": "Kimi K3.1 Pro",
+        "vendor": "Moonshot AI",
+        "model_id": "moonshotai/Kimi-K3.1-Pro",
+        "route": "modal_kimi",
+        "config": {
+          "key": "kimi-k3.1-pro",
+          "label": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "route": "modal_kimi",
+          "provider": "openai_compat",
+          "model": "moonshotai/Kimi-K3.1-Pro",
+          "base_url": "https://prismbench-prism-bench--ep-kimi-k3-1-pro-server.us-west.modal.direct/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "memory",
+      "status": "aborted",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T01:39:55.579267+00:00"
+    },
+    {
+      "id": "1fc49cfafe94",
+      "model": {
+        "key": "kimi-k3.1-pro",
+        "label": "Kimi K3.1 Pro",
+        "vendor": "Moonshot AI",
+        "model_id": "moonshotai/Kimi-K3.1-Pro",
+        "route": "modal_kimi",
+        "config": {
+          "key": "kimi-k3.1-pro",
+          "label": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "route": "modal_kimi",
+          "provider": "openai_compat",
+          "model": "moonshotai/Kimi-K3.1-Pro",
+          "base_url": "https://prismbench-prism-bench--ep-kimi-k3-1-pro-server.us-west.modal.direct/v1",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "adaptive",
+      "status": "aborted",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T01:39:55.579508+00:00"
+    },
+    {
+      "id": "a62854cebfb7",
+      "model": {
+        "key": "gemini-4-neon",
+        "label": "Gemini 4 Neon",
+        "vendor": "Google",
+        "model_id": "gemini-4-neon",
+        "route": "gemini",
+        "config": {
+          "key": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "vendor": "Google",
+          "route": "gemini",
+          "provider": "openai_compat",
+          "model": "gemini-4-neon",
+          "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "basic",
+      "status": "completed",
+      "grade": {
+        "task": "basic",
+        "mode": "symbolic",
+        "scores": {
+          "state_understanding": 5.0,
+          "reasoning_planning": 5.0,
+          "action_execution": 10.0,
+          "goal_completion": 5.0
+        },
+        "total": 25.0,
+        "counts": {
+          "state_correct": 4,
+          "state_total": 4,
+          "valid_plans": 1,
+          "prompts": 1,
+          "matching_actions": 1,
+          "optimal_actions": 1,
+          "actual_actions": 1,
+          "satisfied_objectives": 1
+        },
+        "prompts": [
+          {
+            "prompt": 1,
+            "instruction": "Make green.",
+            "expected_state_before": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "reported_state": {
+              "1": "empty",
+              "2": "blue",
+              "3": "yellow",
+              "4": "red"
+            },
+            "state_fields_correct": 4,
+            "plan_valid": true,
+            "plan_terminal_valid": true,
+            "action_terminal_valid": true,
+            "plan_execution_consistent": true,
+            "expected_resolution": "pour",
+            "matching_actions": 1,
+            "optimal_actions": 1,
+            "actual_actions": 1,
+            "goal_satisfied": true,
+            "state_after": {
+              "1": "empty",
+              "2": "empty",
+              "3": "green",
+              "4": "red"
+            }
+          }
+        ]
+      },
+      "verified": {
+        "mode": "verified",
+        "source": null,
+        "grade": null,
+        "discrepancies": [],
+        "missing": [
+          1
+        ],
+        "status": "unavailable",
+        "reason": "No independent cup observations."
+      },
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 3,
+        "avg_vlm_latency_ms": 66166,
+        "vlm_ms": 203145,
+        "robot_ms": 41372,
+        "total_ms": 246605
+      },
+      "created_at": "2026-12-06T02:04:20.024941+00:00"
+    },
+    {
+      "id": "8e657c8e1f87",
+      "model": {
+        "key": "gemini-4-neon",
+        "label": "Gemini 4 Neon",
+        "vendor": "Google",
+        "model_id": "gemini-4-neon",
+        "route": "gemini",
+        "config": {
+          "key": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "vendor": "Google",
+          "route": "gemini",
+          "provider": "openai_compat",
+          "model": "gemini-4-neon",
+          "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "spatial",
+      "status": "awaiting_setup",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T02:04:20.026361+00:00"
+    },
+    {
+      "id": "715de45a60b8",
+      "model": {
+        "key": "gemini-4-neon",
+        "label": "Gemini 4 Neon",
+        "vendor": "Google",
+        "model_id": "gemini-4-neon",
+        "route": "gemini",
+        "config": {
+          "key": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "vendor": "Google",
+          "route": "gemini",
+          "provider": "openai_compat",
+          "model": "gemini-4-neon",
+          "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "memory",
+      "status": "queued",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T02:04:20.027151+00:00"
+    },
+    {
+      "id": "6af8f3935557",
+      "model": {
+        "key": "gemini-4-neon",
+        "label": "Gemini 4 Neon",
+        "vendor": "Google",
+        "model_id": "gemini-4-neon",
+        "route": "gemini",
+        "config": {
+          "key": "gemini-4-neon",
+          "label": "Gemini 4 Neon",
+          "vendor": "Google",
+          "route": "gemini",
+          "provider": "openai_compat",
+          "model": "gemini-4-neon",
+          "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+          "max_tokens": 8192,
+          "max_tokens_param": "max_tokens",
+          "temperature": null,
+          "timeout_s": 180.0,
+          "retries": 2,
+          "image_detail": "high",
+          "extra_body": null,
+          "dev_only": false,
+          "ready": true,
+          "issues": []
+        }
+      },
+      "task": "adaptive",
+      "status": "queued",
+      "grade": null,
+      "verified": null,
+      "agreement": null,
+      "supplementary": {
+        "timing_source": "measured",
+        "model_calls": 0,
+        "avg_vlm_latency_ms": null,
+        "vlm_ms": null,
+        "robot_ms": null,
+        "total_ms": null
+      },
+      "created_at": "2026-12-06T02:04:20.027733+00:00"
+    }
+  ]
+}

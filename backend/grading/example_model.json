@@ -54,7 +54,7 @@
           "state": {
             "1": "red",
             "2": "blue",
-            "3": "black",
+            "3": "clear",
             "4": "empty"
           },
           "feasible": true,
@@ -84,13 +84,13 @@
         "verified_before": {
           "1": "red",
           "2": "blue",
-          "3": "black",
+          "3": "clear",
           "4": "empty"
         },
         "verified_after": {
           "1": "empty",
           "2": "blue",
-          "3": "black",
+          "3": "clear",
           "4": "red"
         }
       },
@@ -99,7 +99,7 @@
           "state": {
             "1": "empty",
             "2": "blue",
-            "3": "black",
+            "3": "clear",
             "4": "red"
           },
           "feasible": true,
@@ -118,13 +118,13 @@
         "verified_before": {
           "1": "empty",
           "2": "blue",
-          "3": "black",
+          "3": "clear",
           "4": "red"
         },
         "verified_after": {
           "1": "empty",
           "2": "blue",
-          "3": "black",
+          "3": "clear",
           "4": "red"
         }
       }

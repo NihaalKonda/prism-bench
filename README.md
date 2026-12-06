@@ -1,4 +1,4 @@
-# Prism Bench
+# PRISM Bench
 
 Benchmark of VLM judgement: a VLM sees one overhead photo of a 2x2 cup grid plus an operator prompt, and plans pours that an SO101 arm replays.
 
@@ -26,7 +26,7 @@ Copy `backend/.env.example` to `backend/.env` and fill in:
 
 Then use **Test vision** on each model card. It sends a red square and checks that the returned model matches the requested one.
 
-## Graded evaluations (PrismBench)
+## Graded evaluations (PRISMBench)
 
 The **Run** page runs the benchmark: pick a model and press **Run eval**. Scoring uses the deterministic grader in `backend/grading/`, copied verbatim from the supplied package. **Leaderboard** compares every model you've run.
 
@@ -102,7 +102,7 @@ It also writes `model_logs/*.json` in the supplied `example_model.json` format, 
 - **Verified mode on hardware needs labels:** there is no automatic color measurement, so verified mode on hardware relies on human labels. The state before instruction n+1 is assumed to equal the state after instruction n.
 - **Fake model:** the dev "Fake VLM" reads the simulator instead of the image. It exercises the pipeline and is not a baseline.
 - **Hardware preflight:** hardware runs are refused if the robot reports a problem (for example, a serial port or trajectory folder is missing; see `config/robot.yaml`).
-- **History:** History still lists benchmarks from the old single-prompt Run flow, which has been replaced by Run eval. Those benchmarks are not graded by PrismBench.
+- **History:** History still lists benchmarks from the old single-prompt Run flow, which has been replaced by Run eval. Those benchmarks are not graded by PRISMBench.
 
 ## Robot motions
 

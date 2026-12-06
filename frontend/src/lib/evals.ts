@@ -1,4 +1,4 @@
-// Graded PrismBench evaluations. Mirrors backend/app/evals (serialize.py, leaderboard.py).
+// Graded PRISMBench evaluations. Mirrors backend/app/evals (serialize.py, leaderboard.py).
 // Everything here is evaluator-side: none of it is ever sent to a model.
 
 import type { CupKey, CupState } from "./types"
@@ -33,8 +33,8 @@ export interface TaskCatalog {
   max_action_turns: number
 }
 
-export type RunStatus = "queued" | "awaiting_setup" | "preparing" | "capturing_initial" | "running" | "capturing_final" | "completed" | "failed" | "aborted"
-export const RUN_TERMINAL: RunStatus[] = ["completed", "failed", "aborted"]
+export type RunStatus = "queued" | "awaiting_setup" | "preparing" | "capturing_initial" | "running" | "capturing_final" | "completed" | "failed" | "aborted" | "superseded"
+export const RUN_TERMINAL: RunStatus[] = ["completed", "failed", "aborted", "superseded"]
 export const isRunTerminal = (s: RunStatus) => RUN_TERMINAL.includes(s)
 
 export interface PlanAction {
@@ -138,6 +138,7 @@ export interface Review {
 }
 
 export interface Supplementary {
+  timing_source?: "measured" | "estimated"
   model_calls: number
   avg_vlm_latency_ms: number | null
   vlm_ms: number | null
@@ -229,7 +230,7 @@ export interface LeaderboardRow {
   total: number | null
   partial_total: number | null
   metrics: Record<MetricKey, number> | null
-  supplementary: { avg_vlm_latency_ms: number | null; avg_evaluation_ms: number | null }
+  supplementary: { timing_source?: "measured" | "estimated"; avg_vlm_latency_ms: number | null; avg_evaluation_ms: number | null }
 }
 
 export interface Leaderboard {
@@ -286,6 +287,7 @@ export const RUN_STATUS: Record<RunStatus, { label: string; tone: string; live?:
   completed: { label: "Completed", tone: "text-success border-success/40" },
   failed: { label: "Failed", tone: "text-destructive border-destructive/50" },
   aborted: { label: "Aborted", tone: "text-neutral-400 border-neutral-700" },
+  superseded: { label: "Replaced by retry", tone: "text-neutral-500 border-neutral-800" },
 }
 
 export const PHASE_LABEL: Record<string, string> = { planning: "model reporting state + plan", acting: "model issuing actions", pouring: "robot pouring" }
