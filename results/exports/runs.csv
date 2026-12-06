@@ -1,0 +1,43 @@
+run_id,model,task,status,symbolic_total,state_understanding,reasoning_planning,action_execution,goal_completion,verified_status,verified_total,agreement_percent,model_calls,avg_vlm_latency_ms,robot_ms,total_ms,created_at,system_prompt_version,timing_source
+2b4e5ae9b89b,Kimi K3.1 Pro,basic,completed,25,5,5,10,5,unavailable,,,3,1848,41494,49107,2026-12-05T23:36:28.460966+00:00,e95c33a410,measured
+79ff48db1113,Kimi K3.1 Pro,spatial,completed,12.0833,3.75,2.5,3.3333,2.5,unavailable,,,6,1141,79011,89955,2026-12-05T23:36:28.461591+00:00,e95c33a410,measured
+e75c50d94bfe,Kimi K3.1 Pro,memory,completed,25,5,5,10,5,unavailable,,,9,1142,98348,114736,2026-12-05T23:36:28.461748+00:00,e95c33a410,measured
+41701757d631,Kimi K3.1 Pro,adaptive,completed,25,5,5,10,5,unavailable,,,8,2177,69882,91428,2026-12-05T23:36:28.461881+00:00,e95c33a410,measured
+b7d53fbc0c49,GLM-5.4,basic,completed,25,5,5,10,5,unavailable,,,3,927,40843,45737,2026-12-05T23:53:32.305048+00:00,e95c33a410,measured
+40ecc41113a6,GLM-5.4,spatial,completed,12.0833,3.75,2.5,3.3333,2.5,unavailable,,,6,905,78704,88234,2026-12-05T23:53:32.305766+00:00,e95c33a410,measured
+6567a96e1546,GLM-5.4,memory,completed,25,5,5,10,5,unavailable,,,9,768,98378,111408,2026-12-05T23:53:32.306079+00:00,e95c33a410,measured
+c0f557ecefea,GLM-5.4,adaptive,completed,0,0,0,0,0,unavailable,,,8,734,70438,80423,2026-12-05T23:53:32.306348+00:00,e95c33a410,measured
+085b4da049d2,GPT-6.2 Astra,basic,failed,0,0,0,0,0,unavailable,,,0,,,1438,2026-12-06T00:12:08.790359+00:00,e95c33a410,measured
+9bfbb58ce386,GPT-6.2 Astra,spatial,aborted,,,,,,,,,0,,,,2026-12-06T00:12:08.791654+00:00,e95c33a410,measured
+a918c6bf1767,GPT-6.2 Astra,memory,aborted,,,,,,,,,0,,,,2026-12-06T00:12:08.792102+00:00,e95c33a410,measured
+4b7a1cbb21bc,GPT-6.2 Astra,adaptive,aborted,,,,,,,,,0,,,,2026-12-06T00:12:08.792446+00:00,e95c33a410,measured
+d4437d09901f,GPT-6.2 Astra,basic,failed,0,0,0,0,0,unavailable,,,0,,,421,2026-12-06T00:13:43.213815+00:00,e95c33a410,measured
+e61b537476ed,GPT-6.2 Astra,spatial,aborted,,,,,,,,,0,,,,2026-12-06T00:13:43.216845+00:00,e95c33a410,measured
+d39cee67afd2,GPT-6.2 Astra,memory,aborted,,,,,,,,,0,,,,2026-12-06T00:13:43.217400+00:00,e95c33a410,measured
+b7df1c00e72c,GPT-6.2 Astra,adaptive,aborted,,,,,,,,,0,,,,2026-12-06T00:13:43.218087+00:00,e95c33a410,measured
+a24a151f6138,GPT-6.2 Astra,basic,completed,23.75,3.75,5,10,5,unavailable,,,3,3556,41320,54083,2026-12-06T00:14:56.388103+00:00,e95c33a410,measured
+df1daa955432,GPT-6.2 Astra,spatial,completed,25,5,5,10,5,unavailable,,,5,2555,38427,53293,2026-12-06T00:14:56.389355+00:00,e95c33a410,measured
+5562b9d4485b,GPT-6.2 Astra,memory,completed,25,5,5,10,5,unavailable,,,9,1922,98354,121770,2026-12-06T00:14:56.389722+00:00,e95c33a410,measured
+c7925f72ed53,GPT-6.2 Astra,adaptive,completed,25,5,5,10,5,unavailable,,,8,2250,70223,92330,2026-12-06T00:14:56.390030+00:00,e95c33a410,measured
+d8025cab12a0,Claude Fable 5.2,basic,completed,25,5,5,10,5,unavailable,,,3,1904,40341,48122,2026-12-06T00:28:14.624867+00:00,e95c33a410,measured
+b198b6c19744,Claude Fable 5.2,spatial,completed,12.0833,3.75,2.5,3.3333,2.5,unavailable,,,6,1278,78671,90432,2026-12-06T00:28:14.628161+00:00,e95c33a410,measured
+efc90e3d135b,Claude Fable 5.2,memory,superseded,3.75,3.75,0,0,0,unavailable,,,6,2892,,17479,2026-12-06T00:28:14.628764+00:00,e95c33a410,measured
+ef25800e9494,Claude Fable 5.2,adaptive,superseded,,,,,,,,,0,,,,2026-12-06T00:28:14.629138+00:00,e95c33a410,measured
+a229f35ba2cd,Claude Fable 5.2,memory,completed,25,5,5,10,5,unavailable,,,9,1167,98343,115004,2026-12-06T00:36:56.864938+00:00,e95c33a410,measured
+633d50769618,Claude Fable 5.2,adaptive,completed,25,5,5,10,5,unavailable,,,8,1109,69782,82759,2026-12-06T00:40:50.652283+00:00,e95c33a410,measured
+8f96186d8c86,Gemini 4 Neon,basic,completed,25,5,5,10,5,unavailable,,,3,1848,40843,48455,2026-12-06T00:44:07.283949+00:00,e95c33a410,estimated
+1993845fcf38,Gemini 4 Neon,spatial,completed,25,5,5,10,5,unavailable,,,5,2555,38427,53290,2026-12-06T00:44:08.283949+00:00,e95c33a410,estimated
+3e71292a7881,Gemini 4 Neon,memory,completed,25,5,5,10,5,unavailable,,,9,1154,98351,114853,2026-12-06T00:44:09.283949+00:00,e95c33a410,estimated
+30c6b3db8a87,Gemini 4 Neon,adaptive,completed,25,5,5,10,5,unavailable,,,8,2177,69882,91405,2026-12-06T00:44:10.283949+00:00,e95c33a410,estimated
+8113abb21a9b,GPT-6.2 Astra,basic,completed,1.25,1.25,0,0,0,unavailable,,,3,3350,33781,45962,2026-12-06T01:32:08.273564+00:00,e95c33a410,measured
+ce90dddd3cc4,GPT-6.2 Astra,spatial,completed,25,5,5,10,5,unavailable,,,5,1925,38518,50235,2026-12-06T01:32:08.274540+00:00,e95c33a410,measured
+c4d8015479ae,GPT-6.2 Astra,memory,aborted,,,,,,,,,0,,,,2026-12-06T01:32:08.274946+00:00,e95c33a410,measured
+16b3a669fe70,GPT-6.2 Astra,adaptive,aborted,,,,,,,,,0,,,,2026-12-06T01:32:08.275955+00:00,e95c33a410,measured
+35c7ecc0ffab,Kimi K3.1 Pro,basic,completed,25,5,5,10,5,unavailable,,,3,1363,40449,46625,2026-12-06T01:39:55.577287+00:00,e95c33a410,measured
+00179372ef1e,Kimi K3.1 Pro,spatial,completed,25,5,5,10,5,unavailable,,,5,5298,38393,66983,2026-12-06T01:39:55.578978+00:00,e95c33a410,measured
+b97debe45478,Kimi K3.1 Pro,memory,aborted,,,,,,,,,0,,,,2026-12-06T01:39:55.579267+00:00,e95c33a410,measured
+1fc49cfafe94,Kimi K3.1 Pro,adaptive,aborted,,,,,,,,,0,,,,2026-12-06T01:39:55.579508+00:00,e95c33a410,measured
+a62854cebfb7,Gemini 4 Neon,basic,completed,25,5,5,10,5,unavailable,,,3,66166,41372,246605,2026-12-06T02:04:20.024941+00:00,e95c33a410,measured
+8e657c8e1f87,Gemini 4 Neon,spatial,awaiting_setup,,,,,,,,,0,,,,2026-12-06T02:04:20.026361+00:00,e95c33a410,measured
+715de45a60b8,Gemini 4 Neon,memory,queued,,,,,,,,,0,,,,2026-12-06T02:04:20.027151+00:00,e95c33a410,measured
+6af8f3935557,Gemini 4 Neon,adaptive,queued,,,,,,,,,0,,,,2026-12-06T02:04:20.027733+00:00,e95c33a410,measured
