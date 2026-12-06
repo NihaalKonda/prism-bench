@@ -13,11 +13,10 @@ export function TopNav() {
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-6">
         <NavLink to="/" className="flex items-center gap-2.5">
           <PrismMark />
-          <ShinyText text="Prism Bench" speed={3} delay={2} color="#d4d4d4" shineColor="#ffffff" className="text-[15px] font-semibold tracking-tight" />
+          <ShinyText text="PRISM Bench" speed={3} delay={2} color="#d4d4d4" shineColor="#ffffff" className="text-[15px] font-semibold tracking-tight" />
         </NavLink>
         <nav className="flex items-center gap-1 text-sm">
           <Tab to="/">Run</Tab>
-          <Tab to="/history">History</Tab>
           <Tab to="/leaderboard">Leaderboard</Tab>
         </nav>
         <div className="ml-auto flex items-center gap-3">

@@ -10,6 +10,7 @@ import yaml
 
 from ..sim.world import SimWorld
 from .client import OpenAICompatClient, VLMClient
+from .anthropic_client import AnthropicClient
 from .fake import FakeVLMClient
 
 _ENV_RE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}")
@@ -123,6 +124,11 @@ class ModelRegistry:
                     issues.append(f"Set {api_key_env} in backend/.env")
                 for name in dict.fromkeys(missing):
                     issues.append(f"Set {name} in backend/.env")
+            if provider == "anthropic":
+                if api_key_env and not api_key:
+                    issues.append(f"Set {api_key_env} in backend/.env")
+                for name in dict.fromkeys(missing):
+                    issues.append(f"Set {name} in backend/.env")
             if not model:
                 issues.append("No model name configured")
 
@@ -165,6 +171,8 @@ class ModelRegistry:
         if spec.key not in self._clients:
             if spec.provider == "fake":
                 self._clients[spec.key] = FakeVLMClient(self.world, self.fake_latency_s)
+            elif spec.provider == "anthropic":
+                self._clients[spec.key] = AnthropicClient(spec)
             else:
                 self._clients[spec.key] = OpenAICompatClient(spec)
         return self._clients[spec.key]

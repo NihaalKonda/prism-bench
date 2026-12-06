@@ -1,1 +1,1 @@
-"""PrismBench graded evaluations: protocol, runner, grading bridge, leaderboard."""
+"""PRISMBench graded evaluations: protocol, runner, grading bridge, leaderboard."""

@@ -1,4 +1,4 @@
-"""Graded PrismBench evaluations: run, watch, review, regrade, leaderboard and exports."""
+"""Graded PRISMBench evaluations: run, watch, review, regrade, leaderboard and exports."""
 
 from __future__ import annotations
 
@@ -194,6 +194,10 @@ def suite_dict(suite_id: str, rt: Runtime) -> dict[str, Any]:
         rows = list(s.exec(select(EvalRun).where(EvalRun.suite_id == suite_id).order_by(col(EvalRun.suite_index))).all())
     if not rows:
         raise HTTPException(404, "Suite not found")
+    return _results_dict(rows, suite_id, rt)
+
+
+def _results_dict(rows: list[EvalRun], suite_id: str, rt: Runtime) -> dict[str, Any]:
     done = [r for r in rows if r.status == "completed"]
     all_four = {r.task_id for r in done} == set(engine.TASK_ORDER)
     return {
@@ -214,13 +218,28 @@ def suite_dict(suite_id: str, rt: Runtime) -> dict[str, Any]:
 
 
 @router.get("/suites/latest")
-def latest_suite(vlm_key: str | None = None, rt: Runtime = Depends(get_runtime)) -> dict | None:
+def latest_suite(vlm_key: str | None = None, include_history: bool = False, rt: Runtime = Depends(get_runtime)) -> dict | None:
     with db() as s:
         q = select(EvalRun).where(col(EvalRun.suite_id).is_not(None))
         if vlm_key:
             q = q.where(EvalRun.vlm_key == vlm_key)
-        row = s.exec(q.order_by(col(EvalRun.created_at).desc())).first()
-    return suite_dict(row.suite_id, rt) if row else None
+        rows = list(s.exec(q.order_by(col(EvalRun.created_at).desc(), col(EvalRun.id).desc())).all())
+    if not rows:
+        return None
+    latest = rows[0]
+    if not include_history:
+        return suite_dict(latest.suite_id, rt)
+    mine = [r for r in rows if r.vlm_key == latest.vlm_key]
+    active = next((r for r in mine if r.status not in EVAL_TERMINAL), None)
+    if active:
+        return suite_dict(active.suite_id, rt)
+    # A retry is a separate suite. Reunite the latest result for each task for browsing.
+    by_task: dict[str, EvalRun] = {}
+    for row in mine:
+        if row.status != "superseded":
+            by_task.setdefault(row.task_id, row)
+    chosen = [by_task[t] for t in engine.TASK_ORDER if t in by_task]
+    return _results_dict(chosen, latest.suite_id, rt) if chosen else None
 
 
 @router.get("/suites/{suite_id}")
@@ -300,6 +319,28 @@ async def run_events(run_id: str, request: Request, rt: Runtime = Depends(get_ru
             rt.bus.unsubscribe(bus_key(run_id), q)
 
     return EventSourceResponse(events(), ping=15)
+
+
+@router.post("/runs/{run_id}/retry", status_code=201)
+async def retry_run(run_id: str, rt: Runtime = Depends(get_runtime)) -> dict:
+    """Runs one evaluation again for the same model, as its own one-evaluation suite. The old run
+    is marked superseded: it stays viewable but no longer counts on the leaderboard. Starting the
+    retry confirms the cups are set to that evaluation's starting setup."""
+    with db() as s:
+        old = s.get(EvalRun, run_id)
+        if old is None:
+            raise HTTPException(404, "Evaluation not found")
+        if old.status not in EVAL_TERMINAL or old.status == "superseded":
+            raise HTTPException(409, "Only a finished evaluation that has not already been retried can be retried")
+        vlm_key, task_id = old.vlm_key, old.task_id
+    suite = await start_runs(StartRuns(vlm_key=vlm_key, task_ids=[task_id], notes=f"Retry of evaluation {run_id}"), rt)
+    with db() as s:
+        old = s.get(EvalRun, run_id)
+        old.status = "superseded"
+        old.error = f"Replaced by a retry (evaluation {suite['runs'][0]['id']}); not counted on the leaderboard"
+        s.add(old)
+        s.commit()
+    return suite
 
 
 @router.post("/runs/{run_id}/abort")

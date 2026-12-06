@@ -31,7 +31,7 @@ async def lifespan(app: FastAPI):
     rt.camera.start()
     app.state.rt = rt
     log.info(
-        "Prism Bench ready: camera=%s robot=%s evaluator=%s dev_mode=%s",
+        "PRISM Bench ready: camera=%s robot=%s evaluator=%s dev_mode=%s",
         settings.camera_mode, settings.robot_mode, rt.evaluator.name, settings.dev_mode,
     )
     try:
@@ -46,7 +46,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
     settings.images_dir.mkdir(parents=True, exist_ok=True)
 
-    app = FastAPI(title="Prism Bench", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="PRISM Bench", version="0.1.0", lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],

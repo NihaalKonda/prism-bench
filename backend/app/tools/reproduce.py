@@ -1,4 +1,4 @@
-"""Reproduce every PrismBench score and the leaderboard from saved traces. Offline: no model API
+"""Reproduce every PRISMBench score and the leaderboard from saved traces. Offline: no model API
 calls, no robot, no camera. Uses only the supplied grader (backend/grading/grader_common.py).
 
     make reproduce                                   # traces from the local database
@@ -80,7 +80,7 @@ def model_logs(traces: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
 
 def print_table(board: dict[str, Any]) -> None:
     head = f"{'Model':<28}" + "".join(f"{t['name'].split()[0] + ' /25':>14}" for t in board["tasks"]) + f"{'Total /100':>14}"
-    print(f"PrismBench leaderboard ({board['mode']})")
+    print(f"PRISMBench leaderboard ({board['mode']})")
     print(head)
     print("-" * len(head))
     for r in board["rows"]:

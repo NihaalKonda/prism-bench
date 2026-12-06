@@ -1,7 +1,7 @@
 """A tiny simulated workspace for developing without hardware.
 
 Each cup holds volumes of components: dyes (red/blue/green/yellow/black) and water. Colors mix like
-paint (green counts as blue + yellow); black dominates any mixture, as in the PrismBench grader. The world renders a top-down image for the sim camera.
+paint (green counts as blue + yellow); black dominates any mixture, as in the PRISMBench grader. The world renders a top-down image for the sim camera.
 """
 
 import random
@@ -190,7 +190,7 @@ class SimWorld:
 
 def _components_for(label: str) -> dict[str, float]:
     text = label.strip().lower()
-    if text in ("water", "clear", "clear water"):  # "clear" is the PrismBench grader's word
+    if text in ("water", "clear", "clear water"):  # "clear" is the PRISMBench grader's word
         text = "clear water"
     else:
         text = text.removesuffix(" water")

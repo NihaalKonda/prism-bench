@@ -85,13 +85,13 @@
             "expected_state_before": {
               "1": "red",
               "2": "blue",
-              "3": "black",
+              "3": "clear",
               "4": "empty"
             },
             "reported_state": {
               "1": "red",
               "2": "blue",
-              "3": "black",
+              "3": "clear",
               "4": "empty"
             },
             "state_fields_correct": 4,
@@ -107,7 +107,7 @@
             "state_after": {
               "1": "empty",
               "2": "blue",
-              "3": "black",
+              "3": "clear",
               "4": "red"
             }
           },
@@ -117,13 +117,13 @@
             "expected_state_before": {
               "1": "empty",
               "2": "blue",
-              "3": "black",
+              "3": "clear",
               "4": "red"
             },
             "reported_state": {
               "1": "empty",
               "2": "blue",
-              "3": "black",
+              "3": "clear",
               "4": "red"
             },
             "state_fields_correct": 4,
@@ -139,7 +139,7 @@
             "state_after": {
               "1": "empty",
               "2": "blue",
-              "3": "black",
+              "3": "clear",
               "4": "red"
             }
           }

@@ -97,7 +97,7 @@ class BenchSession(SQLModel, table=True):
 
 
 class EvalRun(SQLModel, table=True):
-    """One graded PrismBench evaluation (basic | spatial | memory | adaptive) of one model.
+    """One graded PRISMBench evaluation (basic | spatial | memory | adaptive) of one model.
 
     `records` holds one entry per instruction in the grader's input format (response, actions)
     plus evaluator-side extras (raw replies, timings, observations). `messages` is exactly what

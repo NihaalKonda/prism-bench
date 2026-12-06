@@ -43,7 +43,7 @@ class Settings(BaseSettings):
 
     evaluator: str = "placeholder"
 
-    # PrismBench graded evaluations (app/evals). Model turns allowed per instruction in the
+    # PRISMBench graded evaluations (app/evals). Model turns allowed per instruction in the
     # action phase (pours + the terminal action + rejected attempts) before it is cut off.
     eval_max_action_turns: int = 8
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"

@@ -69,6 +69,7 @@ def build(traces: list[dict[str, Any]], mode: str = "symbolic") -> dict[str, Any
                 "attempts": len(mine),
                 "latest_run_id": latest["id"] if latest else None,
                 "latest_status": latest["status"] if latest else None,
+                "timing_source": "estimated" if any(s.get("timing_source") == "estimated" for s in sup) else "measured",
                 "avg_vlm_latency_ms": _avg([s["avg_vlm_latency_ms"] for s in sup if s.get("avg_vlm_latency_ms") is not None]),
                 "avg_total_ms": _avg([s["total_ms"] for s in sup if s.get("total_ms") is not None]),
             }
@@ -86,6 +87,7 @@ def build(traces: list[dict[str, Any]], mode: str = "symbolic") -> dict[str, Any
                 "partial_total": partial,
                 "metrics": {k: round(sum(t["metrics"][k] for t in complete), 4) for k in engine.METRIC_KEYS} if complete else None,
                 "supplementary": {
+                    "timing_source": "estimated" if any(t["timing_source"] == "estimated" for t in complete) else "measured",
                     "avg_vlm_latency_ms": round(mean(lat)) if lat else None,
                     "avg_evaluation_ms": round(mean(dur)) if dur else None,
                 },
@@ -119,7 +121,7 @@ def to_csv(board: dict[str, Any]) -> str:
     header += [f"{t}_score" for t in engine.TASK_ORDER] + [f"{t}_status" for t in engine.TASK_ORDER]
     header += ["total_100", "partial_total"] + engine.METRIC_KEYS
     header += [f"{t}_{k}" for t in engine.TASK_ORDER for k in engine.METRIC_KEYS]
-    header += [f"{t}_trials" for t in engine.TASK_ORDER] + ["avg_vlm_latency_ms", "avg_evaluation_ms"]
+    header += [f"{t}_trials" for t in engine.TASK_ORDER] + ["avg_vlm_latency_ms", "avg_evaluation_ms", "timing_source"]
     w.writerow(header)
     for r in board["rows"]:
         tasks = r["tasks"]
@@ -129,7 +131,7 @@ def to_csv(board: dict[str, Any]) -> str:
         line += [_fmt((r["metrics"] or {}).get(k)) for k in engine.METRIC_KEYS]
         line += [_fmt((tasks[t]["metrics"] or {}).get(k)) for t in engine.TASK_ORDER for k in engine.METRIC_KEYS]
         line += [tasks[t]["trials"] for t in engine.TASK_ORDER]
-        line += [r["supplementary"]["avg_vlm_latency_ms"] or "", r["supplementary"]["avg_evaluation_ms"] or ""]
+        line += [r["supplementary"]["avg_vlm_latency_ms"] or "", r["supplementary"]["avg_evaluation_ms"] or "", r["supplementary"]["timing_source"]]
         w.writerow(line)
     return buf.getvalue()
 
@@ -139,7 +141,7 @@ def runs_csv(traces: list[dict[str, Any]]) -> str:
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["run_id", "model", "task", "status", "symbolic_total", *engine.METRIC_KEYS, "verified_status", "verified_total",
-                "agreement_percent", "model_calls", "avg_vlm_latency_ms", "robot_ms", "total_ms", "created_at", "system_prompt_version"])
+                "agreement_percent", "model_calls", "avg_vlm_latency_ms", "robot_ms", "total_ms", "created_at", "system_prompt_version", "timing_source"])
     for t in sorted(traces, key=lambda t: t.get("created_at") or ""):
         g = t.get("grade") or {}
         v = t.get("verified") or {}
@@ -148,5 +150,5 @@ def runs_csv(traces: list[dict[str, Any]]) -> str:
                     *[_fmt((g.get("scores") or {}).get(k)) for k in engine.METRIC_KEYS],
                     v.get("status") or "", _fmt((v.get("grade") or {}).get("total")),
                     _fmt((t.get("agreement") or {}).get("percent")), s.get("model_calls", ""), s.get("avg_vlm_latency_ms") or "",
-                    s.get("robot_ms") or "", s.get("total_ms") or "", t.get("created_at") or "", t["system_prompt"]["version"]])
+                    s.get("robot_ms") or "", s.get("total_ms") or "", t.get("created_at") or "", t["system_prompt"]["version"], s.get("timing_source", "measured")])
     return buf.getvalue()

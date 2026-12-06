@@ -432,3 +432,39 @@ def test_hardware_runs_need_a_ready_robot(tmp_path, monkeypatch):
             assert r.status_code == 409 and "Robot not ready" in r.json()["detail"]
     finally:
         get_settings.cache_clear()
+
+
+def test_retry_replaces_one_evaluation_on_the_leaderboard(eval_client):
+    (first,) = run(eval_client, ["basic"])
+    assert first["status"] == "completed"
+    r = eval_client.post(f"/api/evals/runs/{first['id']}/retry")
+    assert r.status_code == 201, r.text
+    new_suite = r.json()
+    assert [x["task_id"] for x in new_suite["runs"]] == ["basic"] and new_suite["suite_id"] != first["suite_id"]
+    (second,) = wait_runs(eval_client, [new_suite["runs"][0]["id"]])
+    assert second["status"] == "completed"
+
+    old = eval_client.get(f"/api/evals/runs/{first['id']}").json()
+    assert old["status"] == "superseded" and "Replaced by a retry" in old["error"]
+    assert eval_client.post(f"/api/evals/runs/{first['id']}/retry").status_code == 409  # only once
+    row = next(r for r in eval_client.get("/api/evals/leaderboard").json()["rows"] if r["vlm_key"] == "fake")
+    assert row["tasks"]["basic"]["run_ids"] == [second["id"]]  # the superseded run no longer counts
+
+
+def test_model_results_include_earlier_tasks_after_a_single_task_retry(eval_client):
+    use(eval_client, "fake", Scripted([reply for t in engine.TASK_ORDER for reply in script(EXAMPLE[t])]))
+    original = run(eval_client, engine.TASK_ORDER)
+    adaptive = next(r for r in original if r["task_id"] == "adaptive")
+    use(eval_client, "fake", Scripted(script(EXAMPLE["adaptive"])))
+    response = eval_client.post(f"/api/evals/runs/{adaptive['id']}/retry")
+    assert response.status_code == 201
+    retry = response.json()
+    wait_runs(eval_client, [r["id"] for r in retry["runs"]])
+    # The suite still contains just the retry; the model view includes all four tasks.
+    assert len(eval_client.get("/api/evals/suites/latest?vlm_key=fake").json()["runs"]) == 1
+    results = eval_client.get("/api/evals/suites/latest?vlm_key=fake&include_history=true").json()
+    assert [r["task_id"] for r in results["runs"]] == engine.TASK_ORDER
+    assert results["total"] == 100 and results["evaluations_completed"] == 4
+    assert results["runs"][-1]["id"] == retry["runs"][0]["id"]
+    assert {r["id"] for r in results["runs"][:3]} == {r["id"] for r in original[:3]}
+    assert eval_client.get("/api/evals/suites/latest?vlm_key=missing&include_history=true").json() is None

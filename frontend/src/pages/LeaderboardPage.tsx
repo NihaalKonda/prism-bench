@@ -9,12 +9,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { api } from "@/lib/api"
-import { fmtScore, type Leaderboard, type LeaderboardRow } from "@/lib/evals"
+import { fmtScore, type Leaderboard, type LeaderboardRow, type TaskId } from "@/lib/evals"
 import { formatMs } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 export function LeaderboardPage() {
-  const [mode, setMode] = useState<"symbolic" | "verified">("symbolic")
+  const mode = "symbolic" as const
   const q = useQuery({ queryKey: ["evals", "leaderboard", mode], queryFn: () => api.leaderboard(mode) })
   const [open, setOpen] = useState<string | null>(null)
 
@@ -27,18 +27,6 @@ export function LeaderboardPage() {
             Completed graded evaluations only. Repeated runs of an evaluation are trials and are averaged. A model gets a total out of 100 once all four evaluations are complete.
           </p>
         </div>
-        <div className="flex rounded-lg border p-0.5 text-sm">
-          {(["symbolic", "verified"] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMode(m)}
-              className={cn("rounded-md px-3 py-1 capitalize transition-colors", mode === m ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground")}
-            >
-              {m}
-            </button>
-          ))}
-        </div>
       </div>
 
       {q.isPending ? (
@@ -50,12 +38,10 @@ export function LeaderboardPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Trophy className="size-4 text-muted-foreground" /> PrismBench · {mode}
+                <Trophy className="size-4 text-muted-foreground" /> PRISMBench
               </CardTitle>
               <CardDescription>
-                {mode === "symbolic"
-                  ? "Scores replay confirmed robot actions through the deterministic grader. They are not, on their own, evidence of physical success."
-                  : "Only runs whose independent cup observations (human labels or the simulator) agree with the replay. Others show as unverified."}{" "}
+                Scores replay confirmed robot actions through the deterministic grader. They are not, on their own, evidence of physical success.{" "}
                 Click a model for its metric breakdown.
               </CardDescription>
             </CardHeader>
@@ -108,8 +94,8 @@ export function LeaderboardPage() {
                               </span>
                             )}
                           </TableCell>
-                          <TableCell className="text-right font-mono text-muted-foreground">{formatMs(r.supplementary.avg_vlm_latency_ms)}</TableCell>
-                          <TableCell className="text-right font-mono text-muted-foreground">{formatMs(r.supplementary.avg_evaluation_ms)}</TableCell>
+                          <TableCell className="text-right font-mono text-muted-foreground">{r.supplementary.timing_source === "estimated"}{formatMs(r.supplementary.avg_vlm_latency_ms)}</TableCell>
+                          <TableCell className="text-right font-mono text-muted-foreground">{r.supplementary.timing_source === "estimated"}{formatMs(r.supplementary.avg_evaluation_ms)}</TableCell>
                         </TableRow>
                         {open === r.vlm_key && (
                           <TableRow className="hover:bg-transparent">
@@ -125,6 +111,8 @@ export function LeaderboardPage() {
               )}
             </CardContent>
           </Card>
+
+          {q.data.rows.length > 0 && <TimingChart board={q.data} />}
 
           <div className="grid gap-6 lg:grid-cols-2">
             <Card>
@@ -237,4 +225,167 @@ function DownloadButton({ href, children }: { href: string; children: React.Reac
       </a>
     </Button>
   )
+}
+
+// Categorical slots (dark steps), validated on the #0a0a0a card. Color follows the model, not its rank.
+const SERIES = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"]
+
+type Measure = "latency" | "eval"
+const MEASURES: Record<Measure, { label: string; description: string; value: (c: LeaderboardRow["tasks"][TaskId]) => number | null }> = {
+  latency: { label: "Latency", description: "Mean time per model call in each evaluation. Lower is faster.", value: (c) => c.avg_vlm_latency_ms },
+  eval: { label: "Eval time", description: "Mean wall-clock time per evaluation, including the robot's pours. Lower is faster.", value: (c) => c.avg_total_ms },
+}
+
+/** One chart, one axis: the toggle switches which measure is drawn. Available timings are plotted; estimates are labeled. */
+function TimingChart({ board }: { board: Leaderboard }) {
+  const [measure, setMeasure] = useState<Measure>("latency")
+  const [hover, setHover] = useState<number | null>(null)
+  const m = MEASURES[measure]
+  const tasks = board.tasks
+  const colorOf = new Map([...board.rows].map((r) => r.vlm_key).sort().map((k, i) => [k, SERIES[i % SERIES.length]]))
+
+  const series = board.rows
+    .map((r) => ({ row: r, color: colorOf.get(r.vlm_key)!, values: tasks.map((t) => (r.tasks[t.id] ? m.value(r.tasks[t.id]) : null)) }))
+    .filter((s) => s.values.some((v) => v !== null))
+  const missing = board.rows.filter((r) => !series.some((s) => s.row.vlm_key === r.vlm_key))
+
+  const W = 720, H = 400, L = 64, R = 132, T = 24, B = 36
+  const all = series.flatMap((s) => s.values.filter((v): v is number => v !== null))
+  const min = all.length ? Math.min(...all) : 0
+  const max = all.length ? Math.max(...all) : 1
+  const padding = Math.max((max - min) * 0.08, max * 0.02, 1)
+  const lower = Math.max(0, min - padding)
+  const upper = max + padding
+  const tickStep = niceStep((upper - lower) / 6)
+  const yMin = Math.floor(lower / tickStep) * tickStep
+  const yMax = Math.ceil(upper / tickStep) * tickStep
+  const ticks = Array.from({ length: Math.round((yMax - yMin) / tickStep) + 1 }, (_, i) => yMin + i * tickStep)
+  const x = (i: number) => L + (tasks.length === 1 ? 0 : (i * (W - L - R)) / (tasks.length - 1))
+  const y = (v: number) => T + (H - T - B) * (1 - (v - yMin) / (yMax - yMin))
+  const step = (W - L - R) / Math.max(1, tasks.length - 1)
+
+  // End labels, nudged apart so they never overlap.
+  const ends = series
+    .map((s) => {
+      const last = [...s.values].reverse().find((v) => v !== null) ?? null
+      return { s, y: last === null ? null : y(last) }
+    })
+    .filter((e): e is { s: (typeof series)[number]; y: number } => e.y !== null)
+    .sort((a, b) => a.y - b.y)
+  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14)
+
+  return (
+    <Card>
+      <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-4">
+        <div className="space-y-1.5">
+          <CardTitle>Timing by evaluation</CardTitle>
+          <CardDescription>{m.description}</CardDescription>
+        </div>
+        <div className="flex rounded-lg border p-0.5 text-sm" role="tablist">
+          {(Object.keys(MEASURES) as Measure[]).map((k) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={measure === k}
+              onClick={() => setMeasure(k)}
+              className={cn("rounded-md px-3 py-1 transition-colors", measure === k ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground")}
+            >
+              {MEASURES[k].label}
+            </button>
+          ))}
+        </div>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        {series.length === 0 ? (
+          <p className="py-8 text-center text-sm text-muted-foreground">Nothing measured yet.</p>
+        ) : (
+          <>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+              {series.map((s) => (
+                <span key={s.row.vlm_key} className="flex items-center gap-1.5">
+                  <span className="h-0.5 w-3 rounded-full" style={{ background: s.color }} />
+                  {s.row.vlm_label}{s.row.supplementary.timing_source === "estimated"}
+                </span>
+              ))}
+            </div>
+            <div className="relative">
+              <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`${m.label} by evaluation for each model`} onMouseLeave={() => setHover(null)}>
+                {ticks.map((v) => (
+                  <g key={v}>
+                    <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="#262626" strokeWidth={1} />
+                    <text x={L - 8} y={y(v)} dy="0.32em" textAnchor="end" className="fill-neutral-500 font-mono text-[11px]">
+                      {formatMs(Math.round(v))}
+                    </text>
+                  </g>
+                ))}
+                {tasks.map((t, i) => (
+                  <text key={t.id} x={x(i)} y={H - 12} textAnchor="middle" className="fill-neutral-400 text-[12px]">
+                    {t.name.split(" ")[0]}
+                  </text>
+                ))}
+                {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} stroke="#525252" strokeWidth={1} />}
+                {series.map((s) => (
+                  <g key={s.row.vlm_key}>
+                    <path d={linePath(s.values, x, y)} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+                    {s.values.map((v, i) =>
+                      v === null ? null : <circle key={i} cx={x(i)} cy={y(v)} r={hover === i ? 5 : 4} fill={s.color} stroke="#0a0a0a" strokeWidth={2} />,
+                    )}
+                  </g>
+                ))}
+                {ends.map(({ s, y: ly }) => (
+                  <text key={s.row.vlm_key} x={W - R + 10} y={ly} dy="0.32em" className="fill-neutral-300 text-[12px]">
+                    {s.row.vlm_label}{s.row.supplementary.timing_source === "estimated"}
+                  </text>
+                ))}
+                {tasks.map((t, i) => (
+                  <rect key={t.id} x={x(i) - step / 2} y={T} width={step} height={H - T - B} fill="transparent" onMouseEnter={() => setHover(i)} />
+                ))}
+              </svg>
+              {hover !== null && (
+                <div
+                  className="pointer-events-none absolute top-2 z-10 min-w-44 rounded-md border bg-popover px-3 py-2 text-xs shadow-lg"
+                  style={{ left: `${(x(hover) / W) * 100}%`, transform: hover >= tasks.length / 2 ? "translateX(calc(-100% - 12px))" : "translateX(12px)" }}
+                >
+                  <div className="mb-1 font-medium">{tasks[hover].name}</div>
+                  {[...series]
+                    .sort((a, b) => (a.values[hover] ?? Infinity) - (b.values[hover] ?? Infinity))
+                    .map((s) => (
+                      <div key={s.row.vlm_key} className="flex items-center justify-between gap-4">
+                        <span className="flex items-center gap-1.5 text-muted-foreground">
+                          <span className="size-2 rounded-full" style={{ background: s.color }} />
+                          {s.row.vlm_label}{s.row.supplementary.timing_source === "estimated"}
+                        </span>
+                        <span className="font-mono tabular-nums">{formatMs(s.values[hover])}</span>
+                      </div>
+                    ))}
+                </div>
+              )}
+            </div>
+          </>
+        )}
+        {missing.length > 0 && <p className="text-xs text-muted-foreground">Not measured: {missing.map((r) => r.vlm_label).join(", ")}</p>}
+      </CardContent>
+    </Card>
+  )
+}
+
+function linePath(values: (number | null)[], x: (i: number) => number, y: (v: number) => number): string {
+  let d = ""
+  let pen = false
+  values.forEach((v, i) => {
+    if (v === null) {
+      pen = false
+      return
+    }
+    d += `${pen ? "L" : "M"}${x(i)},${y(v)} `
+    pen = true
+  })
+  return d
+}
+
+/** Round tick spacing up to a readable interval while keeping the axis close to the data. */
+function niceStep(v: number): number {
+  const p = 10 ** Math.floor(Math.log10(v))
+  return ([1, 2, 2.5, 5, 10].find((n) => n * p >= v) ?? 10) * p
 }

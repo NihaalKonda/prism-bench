@@ -6,7 +6,7 @@ setup:
 	cd frontend && npm install
 
 backend:
-	cd backend && uv run uvicorn app.main:app --reload --port 8000
+	cd backend && uv run uvicorn app.main:app --reload --timeout-graceful-shutdown 3 --port 8000
 
 frontend:
 	cd frontend && npm run dev
@@ -14,7 +14,7 @@ frontend:
 # Backend on :8000 and frontend on :5173. Ctrl+C stops both.
 dev:
 	@trap 'kill 0' INT TERM EXIT; \
-	(cd backend && uv run uvicorn app.main:app --reload --port 8000) & \
+	(cd backend && uv run uvicorn app.main:app --reload --timeout-graceful-shutdown 3 --port 8000) & \
 	(cd frontend && npm run dev) & \
 	wait
 

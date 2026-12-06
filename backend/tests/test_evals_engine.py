@@ -74,10 +74,10 @@ def test_human_labels_drive_verified_mode_and_agreement():
     recs = [{k: v for k, v in r.items() if not k.startswith("verified")} for r in EXAMPLE["spatial"]]
     sym = engine.grade_symbolic("spatial", recs)
     review = {
-        "initial": {"1": "red", "2": "blue", "3": "black", "4": "empty"},
+        "initial": {"1": "red", "2": "blue", "3": "clear", "4": "empty"},
         "prompts": {
-            "1": {"after": {"1": "empty", "2": "blue", "3": "black", "4": "red"}, "goal": True},
-            "2": {"after": {"1": "empty", "2": "blue", "3": "black", "4": "red"}, "goal": True},
+            "1": {"after": {"1": "empty", "2": "blue", "3": "clear", "4": "red"}, "goal": True},
+            "2": {"after": {"1": "empty", "2": "blue", "3": "clear", "4": "red"}, "goal": True},
         },
     }
     v = engine.grade_verified("spatial", recs, review, sym)

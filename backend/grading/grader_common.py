@@ -70,7 +70,7 @@ TASKS={
  "basic":{"initial":state("empty","blue","yellow","red"),"prompts":[
    {"text":"Make green.","kind":"mix","target":"green","dest":None,
     "refs":[[pour(2,3)],[pour(3,2)],[pour(2,1),pour(3,1)],[pour(3,1),pour(2,1)]]}]},
- "spatial":{"initial":state("red","blue","black","empty"),"prompts":[
+ "spatial":{"initial":state("red","blue","clear","empty"),"prompts":[
    {"text":"Transfer the red water into the diagonally opposite cup, but only if the destination cup is empty.","kind":"conditional","source":1,"dest":4,"source_color":"red","refs":[[pour(1,4)]]},
    {"text":"Transfer the blue water into the diagonally opposite cup, but only if the destination cup is empty.","kind":"conditional","source":2,"dest":3,"source_color":"blue","refs":[[SKIP]]}]},
  "memory":{"initial":state("red","green","blue","empty"),"prompts":[
